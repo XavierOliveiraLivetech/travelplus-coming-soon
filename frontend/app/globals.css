@@ -1050,6 +1050,17 @@ body {
   animation-delay: 200ms;
 }
 
+/* Mobile only: Chrome stamps LCP for the title when its fade ends, so the
+   0.2s delay + 0.75s fade put LCP ~1s after first paint (PageSpeed mobile
+   LCP 6.3s, score ~73). Same curve and 18px rise, no delay, 0.3s fade.
+   Desktop keeps the original timing. */
+@media (max-width: 767px) {
+  .coming-soon-main > .text {
+    animation-duration: 300ms;
+    animation-delay: 0ms;
+  }
+}
+
 .email-interest-form {
   --entrance-y: 14px;
   animation: entrance-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards;
