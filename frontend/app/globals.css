@@ -997,3 +997,117 @@ body {
     background-size: 100% 2px;
   }
 }
+
+/* —— Page entrance ——
+   CSS, not Motion, so it starts at first paint instead of after hydration (the
+   content used to stay at opacity 0 until the JS ran, which made LCP depend on
+   JS speed). Timings are the ones the previous Motion setup produced, measured
+   from its Element.animate() calls: pageStagger/staggerPassThrough + fadeIn/
+   fadeUp, EmailForm (0.15s, 0.65s, y 14px), socialStagger/socialItem and the
+   "Reserve já" underline (delay 1.15s, 0.85s, easeOut).
+   `backwards` (not `both`) so Motion's hover/tap transforms on the same
+   elements still apply once the entrance is over. */
+@keyframes entrance-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes entrance-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--entrance-y, 18px));
+  }
+}
+
+@keyframes entrance-underline {
+  from {
+    background-size: 0% 2px;
+  }
+  to {
+    background-size: 100% 2px;
+  }
+}
+
+@keyframes entrance-drop {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+.coming-soon-header {
+  animation: entrance-fade 900ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
+}
+
+.coming-soon-main > .text,
+.coming-soon-main > .cta,
+.gallery,
+.coming-soon-footer {
+  animation: entrance-rise 750ms cubic-bezier(0.22, 1, 0.36, 1) 320ms backwards;
+}
+
+.coming-soon-main > .text {
+  animation-delay: 200ms;
+}
+
+.email-interest-form {
+  --entrance-y: 14px;
+  animation: entrance-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards;
+}
+
+.social-media-link {
+  --entrance-y: 8px;
+  animation: entrance-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) 50ms backwards;
+}
+
+.social-media-link:nth-child(2) {
+  animation-delay: 130ms;
+}
+
+.social-media-link:nth-child(3) {
+  animation-delay: 210ms;
+}
+
+.social-media-link:nth-child(4) {
+  animation-delay: 290ms;
+}
+
+.coming-soon-reserve-highlight {
+  animation: entrance-underline 850ms cubic-bezier(0, 0, 0.58, 1) 1150ms both;
+}
+
+/* Same as Motion's reducedMotion="user": the blocks keep their fade but don't
+   move. The social icons kept a short, simultaneous 8px drop under Motion, so
+   that is reproduced too; the underline still draws. */
+@media (prefers-reduced-motion: reduce) {
+  .coming-soon-main > .text,
+  .coming-soon-main > .cta,
+  .gallery,
+  .coming-soon-footer,
+  .email-interest-form {
+    animation-name: entrance-fade;
+  }
+
+  .social-media-link,
+  .social-media-link:nth-child(n) {
+    animation:
+      entrance-fade 450ms cubic-bezier(0.22, 1, 0.36, 1) backwards,
+      entrance-drop 180ms ease 110ms backwards;
+  }
+
+  .social-media-link:nth-child(1) {
+    animation-delay: 50ms, 110ms;
+  }
+
+  .social-media-link:nth-child(2) {
+    animation-delay: 130ms, 110ms;
+  }
+
+  .social-media-link:nth-child(3) {
+    animation-delay: 210ms, 110ms;
+  }
+
+  .social-media-link:nth-child(4) {
+    animation-delay: 290ms, 110ms;
+  }
+}

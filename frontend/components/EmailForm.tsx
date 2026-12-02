@@ -141,13 +141,11 @@ export default function EmailForm() {
 
   return (
     <>
-      <motion.form
+      {/* Entrance is CSS (globals.css, "Page entrance"): starts at first paint. */}
+      <form
         onSubmit={handleSubmit}
         className="email-interest-form"
         noValidate
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="email-interest-form-row">
           <div className="email-interest-form-field">
@@ -217,7 +215,7 @@ export default function EmailForm() {
             {status === "loading" ? "A reservar..." : "Reservar"}
           </motion.button>
         </div>
-      </motion.form>
+      </form>
 
       {toastNode}
     </>

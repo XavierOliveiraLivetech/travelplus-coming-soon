@@ -5,33 +5,30 @@ import EmailForm from "@/components/EmailForm";
 import Gallery from "@/components/Gallery";
 import Logo from "@/components/Logo";
 import { withBasePath } from "@/lib/basePath";
-import { fadeIn, fadeUp, pageStagger, staggerPassThrough } from "@/lib/motion";
 import { MotionConfig, motion } from "motion/react";
 
 const LIVETECH_LOGO_SRC = withBasePath("/Logos/Livetech.webp");
 
+/*
+ * The page entrance (header, title, CTA, gallery, footer, form, social icons
+ * and the "Reserve já" underline) is a CSS animation — see "Page entrance" in
+ * globals.css — so it starts at first paint instead of waiting for hydration.
+ * Its timings are the ones the previous Motion variants produced.
+ */
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
-      <motion.div
-        className="coming-soon-page"
-        initial="hidden"
-        animate="show"
-        variants={pageStagger}
-      >
+      <div className="coming-soon-page">
         <BackgroundMedia />
 
-        <motion.div
-          className="coming-soon-scale"
-          variants={staggerPassThrough}
-        >
-          <motion.header className="coming-soon-header" variants={fadeIn}>
+        <div className="coming-soon-scale">
+          <header className="coming-soon-header">
             <Logo />
-          </motion.header>
+          </header>
 
-          <motion.div className="coming-soon-body" variants={staggerPassThrough}>
-            <motion.main className="coming-soon-main" variants={staggerPassThrough}>
-              <motion.div className="text" variants={fadeUp}>
+          <div className="coming-soon-body">
+            <main className="coming-soon-main">
+              <div className="text">
                 <h1 className="coming-soon-title">
                   <span className="coming-soon-title-line">
                     Há uma novidade a caminho.
@@ -40,22 +37,17 @@ export default function Home() {
                     E promete mudar a forma como trabalha
                   </span>
                 </h1>
-              </motion.div>
+              </div>
 
-              <motion.div className="cta" variants={fadeUp}>
+              <div className="cta">
                 <p className="coming-soon-description">
                   <span className="coming-soon-description-line">
                     Quer fazer parte desta viagem?
                   </span>{" "}
                   <span className="coming-soon-description-line">
-                    <motion.span
-                      className="coming-soon-reserve-highlight"
-                      initial={{ backgroundSize: "0% 2px" }}
-                      animate={{ backgroundSize: "100% 2px" }}
-                      transition={{ delay: 1.15, duration: 0.85, ease: "easeOut" }}
-                    >
+                    <span className="coming-soon-reserve-highlight">
                       Reserve já
-                    </motion.span>{" "}
+                    </span>{" "}
                     o seu lugar.
                   </span>
                 </p>
@@ -63,13 +55,13 @@ export default function Home() {
                 <div className="coming-soon-form-section">
                   <EmailForm />
                 </div>
-              </motion.div>
-            </motion.main>
+              </div>
+            </main>
 
             <Gallery />
-          </motion.div>
+          </div>
 
-          <motion.footer className="coming-soon-footer" variants={fadeUp}>
+          <footer className="coming-soon-footer">
             <p className="coming-soon-copyright">
               <span>© Copyright 2026 .</span>
               <motion.a
@@ -90,9 +82,9 @@ export default function Home() {
                 />
               </motion.a>
             </p>
-          </motion.footer>
-        </motion.div>
-      </motion.div>
+          </footer>
+        </div>
+      </div>
     </MotionConfig>
   );
 }
