@@ -67,3 +67,29 @@ for (const [src, maxWidth, mode] of IMAGES) {
     `${src.padEnd(28)} ${String(Math.round(before / 1024)).padStart(5)} KiB -> ${String(Math.round(info.size / 1024)).padStart(4)} KiB  (${info.width}x${info.height})`,
   );
 }
+
+/**
+ * Mobile variants (portrait screens only). Same pixels the phone already
+ * shows, just without the parts it never displays:
+ * - Background-portrait: the centre 810x1080 of the 1920x1080 background at
+ *   the same scale. With object-fit: cover + centre, any viewport with
+ *   aspect <= 3/4 shows at most this slice, scaled by height exactly like the
+ *   full image, so the visible pixels are identical.
+ * - hotel-*-800: the gallery hotel photos are drawn at most 233x136 CSS px
+ *   below 768px; 800px wide covers that up to DPR 3.
+ */
+const MOBILE_VARIANTS = [
+  ["Img/Background.jpg", "Img/Background-portrait.webp", (img) => img.extract({ left: 555, top: 0, width: 810, height: 1080 })],
+  ["flow/hotel-front.jpg", "flow/hotel-front-800.webp", (img) => img.resize({ width: 800, kernel: "lanczos3" })],
+  ["flow/hotel-pool.jpg", "flow/hotel-pool-800.webp", (img) => img.resize({ width: 800, kernel: "lanczos3" })],
+];
+
+for (const [src, dest, transform] of MOBILE_VARIANTS) {
+  const input = path.join(publicDir, src);
+  const info = await transform(sharp(input))
+    .webp({ quality: 90, effort: 6, smartSubsample: true })
+    .toFile(path.join(publicDir, dest));
+  console.log(
+    `${dest.padEnd(28)} ${String(Math.round(statSync(input).size / 1024)).padStart(5)} KiB -> ${String(Math.round(info.size / 1024)).padStart(4)} KiB  (${info.width}x${info.height})`,
+  );
+}
