@@ -94,7 +94,7 @@ export default function EmailForm() {
       }
 
       if (!response.ok) {
-        showToast("error", "Não foi possível reservar. Tente novamente.");
+        showToast("error", "Erro ao efetuar o registo. Tente novamente.");
         return;
       }
 
@@ -103,7 +103,7 @@ export default function EmailForm() {
       setEmail("");
       showToast("success", "Obrigado! Entraremos em contacto o mais breve possível.");
     } catch {
-      showToast("error", "Não foi possível reservar. Tente novamente.");
+      showToast("error", "Erro ao efetuar o registo. Tente novamente.");
     } finally {
       setStatus("idle");
     }
