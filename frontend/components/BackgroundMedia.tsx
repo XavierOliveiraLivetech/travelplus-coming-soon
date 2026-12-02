@@ -2,13 +2,25 @@
 
 import { withBasePath } from "@/lib/basePath";
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 
 // ?v=2: remuxed with the index (moov) first so playback starts without a
 // second request for the end of the file. Video frames are bit-identical.
 const VIDEO_SRC = withBasePath(encodeURI("/Video/Video.mp4") + "?v=2");
 const IMAGE_SRC = withBasePath("/Img/Background.webp");
+// Centre 810x1080 slice of the same image at the same scale: on screens with
+// aspect <= 3/4, object-fit: cover never shows more than this, so the visible
+// pixels are identical while phones download ~half the bytes.
+const IMAGE_PORTRAIT_SRC = withBasePath("/Img/Background-portrait.webp");
+const PORTRAIT_MEDIA = "(max-aspect-ratio: 3/4)";
+const LANDSCAPE_MEDIA = "not all and (max-aspect-ratio: 3/4)";
 
 export default function BackgroundMedia() {
+  // A <picture> opts out of React's automatic image preload, so preload the
+  // one variant each screen will use (as the single <img> was before).
+  preload(IMAGE_PORTRAIT_SRC, { as: "image", media: PORTRAIT_MEDIA });
+  preload(IMAGE_SRC, { as: "image", media: LANDSCAPE_MEDIA });
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoSrc, setVideoSrc] = useState<string | undefined>(undefined);
   const [isVideoReady, setIsVideoReady] = useState(false);
@@ -54,12 +66,15 @@ export default function BackgroundMedia() {
 
   return (
     <div className="coming-soon-background">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={IMAGE_SRC}
-        alt=""
-        className="coming-soon-background-image"
-      />
+      <picture>
+        <source media={PORTRAIT_MEDIA} srcSet={IMAGE_PORTRAIT_SRC} type="image/webp" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={IMAGE_SRC}
+          alt=""
+          className="coming-soon-background-image"
+        />
+      </picture>
 
       <video
         ref={videoRef}
