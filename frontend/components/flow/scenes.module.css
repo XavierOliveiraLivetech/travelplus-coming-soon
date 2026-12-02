@@ -389,7 +389,7 @@
   font-size: 0.875rem;
 }
 
-/* Secondary action, same as the insurance "Escolher" button */
+/* Secondary action, same as the insurance "Selecionar" button */
 .regimeFoot {
   position: relative;
   display: flex;
@@ -997,15 +997,10 @@
   overflow: visible;
 }
 
-/* The generated PDF is the point of this demo: a faint violet wash and a
-   tinted border lift it above the other boxes, without a heavy fill */
+/* The generated PDF is the point of this demo: a tinted border lifts it
+   above the other boxes, on the same white background */
 .asideBox.pdfBox {
   border-color: color-mix(in srgb, var(--violet) 28%, var(--linha));
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--violet-soft) 70%, var(--branco)) 0%,
-    var(--branco) 70%
-  );
 }
 
 .pdfRow {
