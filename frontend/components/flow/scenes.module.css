@@ -997,12 +997,6 @@
   overflow: visible;
 }
 
-/* The generated PDF is the point of this demo: a tinted border lifts it
-   above the other boxes, on the same white background */
-.asideBox.pdfBox {
-  border-color: color-mix(in srgb, var(--violet) 28%, var(--linha));
-}
-
 .pdfRow {
   display: flex;
   align-items: center;
