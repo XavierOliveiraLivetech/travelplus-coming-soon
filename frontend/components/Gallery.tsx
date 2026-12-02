@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  fadeUp,
-  gallerySlide,
-} from "@/lib/motion";
+import { gallerySlide } from "@/lib/motion";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ComponentType } from "react";
@@ -176,10 +173,10 @@ export default function Gallery() {
   }, [activeIndex]);
 
   return (
-    <motion.aside
+    // Entrance is CSS (globals.css, "Page entrance"): starts at first paint.
+    <aside
       className="gallery"
       aria-label="Galeria de pré-visualizações"
-      variants={fadeUp}
     >
       <div className="gallery-window">
 
@@ -262,6 +259,6 @@ export default function Gallery() {
           })}
         </div>
       </div>
-    </motion.aside>
+    </aside>
   );
 }

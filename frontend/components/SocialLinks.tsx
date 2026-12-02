@@ -1,6 +1,5 @@
 "use client";
 
-import { socialItem, socialStagger } from "@/lib/motion";
 import { motion } from "motion/react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 
@@ -29,13 +28,9 @@ const links = [
 
 export default function SocialLinks() {
   return (
-    <motion.nav
-      aria-label="Redes sociais"
-      className="social-media-nav"
-      variants={socialStagger}
-      initial="hidden"
-      animate="show"
-    >
+    // Entrance (staggered fade/rise) is CSS (globals.css, "Page entrance"),
+    // so it starts at first paint; Motion only handles hover and tap.
+    <nav aria-label="Redes sociais" className="social-media-nav">
       {links.map(({ name, href, Icon }) => (
         <motion.a
           key={name}
@@ -44,13 +39,12 @@ export default function SocialLinks() {
           rel="noopener noreferrer"
           aria-label={name}
           className="social-media-link"
-          variants={socialItem}
           whileHover={{ y: -3, color: "#d87225" }}
           whileTap={{ scale: 0.94 }}
         >
           <Icon className="social-media-icon" aria-hidden />
         </motion.a>
       ))}
-    </motion.nav>
+    </nav>
   );
 }
