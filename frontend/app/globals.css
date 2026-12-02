@@ -55,8 +55,12 @@ body {
   flex-direction: column;
   min-height: 100dvh;
   min-height: 100svh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  /* clip on both axes, never hidden/auto. The entrance starts the footer 18px
+     low (translateY), past the bottom of a page that otherwise fits the
+     window: any scrollable overflow there shows a scrollbar for the length of
+     the entrance and the centred layout shifts sideways when it goes. clip
+     cuts that overflow without making the page a scroll box. */
+  overflow: clip;
 }
 
 /* Pass-through shell; scales the UI on ultrawide without touching the background */
