@@ -19,7 +19,7 @@ type ToastState = {
 const TOAST_DURATION_MS = 4000;
 
 export default function EmailForm() {
-  const [agencia, setAgencia] = useState("");
+  const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -47,7 +47,7 @@ export default function EmailForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (
-      !agencia.trim() ||
+      !nome.trim() ||
       !telefone.trim() ||
       !email.trim() ||
       status === "loading"
@@ -65,7 +65,7 @@ export default function EmailForm() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          agencia: agencia.trim(),
+          nome: nome.trim(),
           telefone: telefone.trim(),
           email: email.trim(),
         }),
@@ -85,8 +85,8 @@ export default function EmailForm() {
           showToast("error", "Indique um e-mail válido.");
         } else if (errors.telefone) {
           showToast("error", "Indique um número de telemóvel válido.");
-        } else if (errors.agencia) {
-          showToast("error", "Indique o nome da agência.");
+        } else if (errors.nome) {
+          showToast("error", "Indique o seu nome.");
         } else {
           showToast("error", "Verifique os dados e tente novamente.");
         }
@@ -98,7 +98,7 @@ export default function EmailForm() {
         return;
       }
 
-      setAgencia("");
+      setNome("");
       setTelefone("");
       setEmail("");
       showToast("success", "Obrigado! Entraremos em contacto o mais breve possível.");
@@ -149,19 +149,19 @@ export default function EmailForm() {
       >
         <div className="email-interest-form-row">
           <div className="email-interest-form-field">
-            <label className="visually-hidden" htmlFor="agencia">
-              Agência
+            <label className="visually-hidden" htmlFor="nome">
+              Nome
             </label>
             <input
-              id="agencia"
-              name="agencia"
+              id="nome"
+              name="nome"
               type="text"
               required
-              autoComplete="organization"
-              value={agencia}
+              autoComplete="name"
+              value={nome}
               disabled={status === "loading"}
-              onChange={(event) => setAgencia(event.target.value)}
-              placeholder="Agência..."
+              onChange={(event) => setNome(event.target.value)}
+              placeholder="Nome..."
               className="email-interest-form-input"
             />
           </div>
@@ -198,7 +198,7 @@ export default function EmailForm() {
             value={email}
             disabled={status === "loading"}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="Indique o seu e-mail..."
+            placeholder="E-mail..."
             className="email-interest-form-input"
           />
         </div>

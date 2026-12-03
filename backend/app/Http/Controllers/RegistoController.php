@@ -11,13 +11,13 @@ class RegistoController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'agencia' => ['required', 'string', 'max:255'],
+            'nome' => ['required', 'string', 'max:255'],
             'telefone' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:registos,email'],
         ]);
 
         $registo = Registo::create([
-            'agencia' => $validated['agencia'],
+            'nome' => $validated['nome'],
             'telefone' => $validated['telefone'],
             'email' => $validated['email'],
             'estado' => 'Por contactar',
