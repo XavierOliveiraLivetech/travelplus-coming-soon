@@ -5,8 +5,12 @@ import { AnimatePresence, motion } from "motion/react";
 import { FormEvent, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+/** GoHighLevel inbound-webhook URL (workflow trigger that adds the lead to the pipeline). */
+const GHL_WEBHOOK_URL = (process.env.NEXT_PUBLIC_GHL_WEBHOOK_URL ?? "").trim();
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^\+?[\d\s()-]{9,}$/;
+const GENERIC_ERROR = "Erro ao efetuar o registo. Tente novamente.";
 
 type FormStatus = "idle" | "loading";
 type ToastTone = "success" | "error";
@@ -55,46 +59,35 @@ export default function EmailForm() {
       return;
     }
 
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      showToast("error", "Indique um e-mail válido.");
+      return;
+    }
+    if (!PHONE_PATTERN.test(telefone.trim())) {
+      showToast("error", "Indique um número de telemóvel válido.");
+      return;
+    }
+    if (!GHL_WEBHOOK_URL) {
+      showToast("error", GENERIC_ERROR);
+      return;
+    }
+
     setStatus("loading");
 
     try {
-      const response = await fetch(`${API_URL}/api/registos`, {
+      const response = await fetch(GHL_WEBHOOK_URL, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          nome: nome.trim(),
-          telefone: telefone.trim(),
+          name: nome.trim(),
+          phone: telefone.trim(),
           email: email.trim(),
+          source: "Coming Soon",
         }),
       });
 
-      if (response.status === 422) {
-        const payload = await response.json();
-        const errors = payload?.errors ?? {};
-        const emailErrors = errors.email as string[] | undefined;
-        const isDuplicate = emailErrors?.some((message) =>
-          /unique|já|already|taken/i.test(message),
-        );
-
-        if (isDuplicate) {
-          showToast("error", "Este e-mail já está registado.");
-        } else if (errors.email) {
-          showToast("error", "Indique um e-mail válido.");
-        } else if (errors.telefone) {
-          showToast("error", "Indique um número de telemóvel válido.");
-        } else if (errors.nome) {
-          showToast("error", "Indique o seu nome.");
-        } else {
-          showToast("error", "Verifique os dados e tente novamente.");
-        }
-        return;
-      }
-
       if (!response.ok) {
-        showToast("error", "Erro ao efetuar o registo. Tente novamente.");
+        showToast("error", GENERIC_ERROR);
         return;
       }
 
@@ -103,7 +96,7 @@ export default function EmailForm() {
       setEmail("");
       showToast("success", "Obrigado! Entraremos em contacto o mais breve possível.");
     } catch {
-      showToast("error", "Erro ao efetuar o registo. Tente novamente.");
+      showToast("error", GENERIC_ERROR);
     } finally {
       setStatus("idle");
     }
