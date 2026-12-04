@@ -87,6 +87,29 @@ body {
    The page is at least as tall as the large viewport so it always reaches the
    bottom edge, even when the toolbars are showing. */
 @media (hover: none) and (pointer: coarse) {
+  /* At the end of the page Safari stops the scroll with the page above its
+     URL bar; the strip under the bar is the browser canvas, not the page, so
+     it showed the flat body colour. Paint the canvas with the colours along
+     the bottom edge of the background (sand on the left, sea on the right) so
+     it reads as the image continuing. Sampled on an iPhone. */
+  html {
+    background: #0a1628
+      linear-gradient(
+        to right,
+        #3c3438 10%,
+        #34353e 30%,
+        #1c323c 50%,
+        #172c35 70%,
+        #062027 90%
+      );
+  }
+
+  /* With html painting the canvas, a body background would no longer move to
+     the canvas but paint over the z-index: -1 background image. */
+  body {
+    background: transparent;
+  }
+
   .coming-soon-page {
     min-height: 100lvh;
   }
