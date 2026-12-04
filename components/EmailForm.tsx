@@ -20,8 +20,7 @@ type FieldErrors = Partial<Record<FieldName, string>>;
  * Same rules as the n8n "Validar dados" node, so a number accepted here is
  * never rejected by the workflow:
  * - Portuguese (9 digits, with or without +351): mobile 91/92/93/96 or landline 2x;
- * - any other country must carry its code with + or 00;
- * - 8 or more identical digits in a row (e.g. 1111111111) is never a real number.
+ * - any other country must carry its code with + or 00.
  * Returns the number as +<digits>, or null when it is not valid.
  */
 function normalizePhone(value: string): string | null {
@@ -33,7 +32,6 @@ function normalizePhone(value: string): string | null {
   if (phone.startsWith("+351") && !/^\+351(9[1236]\d{7}|2\d{8})$/.test(phone)) {
     return null;
   }
-  if (/(\d)\1{7,}/.test(phone)) return null;
   return phone;
 }
 
@@ -50,7 +48,7 @@ function validateField(field: FieldName, value: string): string | undefined {
   if (field === "telefone") {
     if (!trimmed) return "Indique o seu telemóvel.";
     if (!normalizePhone(trimmed)) {
-      return "Telemóvel inválido (ex.: 912345678).";
+      return "Número inválido (ex.: 912345678).";
     }
     return undefined;
   }
