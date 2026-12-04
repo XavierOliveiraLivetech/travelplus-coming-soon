@@ -8,6 +8,8 @@ import { createPortal } from "react-dom";
 /** n8n webhook URL (workflow that adds the lead to the GoHighLevel pipeline). */
 const GHL_WEBHOOK_URL = (process.env.NEXT_PUBLIC_GHL_WEBHOOK_URL ?? "").trim();
 
+const PRIVACY_POLICY_URL = "https://www.livetech.pt/pt/politica-de-privacidade/";
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GENERIC_ERROR = "Erro ao efetuar o registo. Tente novamente.";
 
@@ -278,6 +280,15 @@ export default function EmailForm() {
             {status === "loading" ? "A reservar..." : "Reservar"}
           </motion.button>
         </div>
+
+        <p className="email-interest-form-privacy">
+          Ao submeter, aceita que os seus dados sejam tratados para o contactarmos
+          sobre o lançamento, nos termos da{" "}
+          <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">
+            Política de Privacidade
+          </a>
+          .
+        </p>
       </form>
 
       {toastNode}
