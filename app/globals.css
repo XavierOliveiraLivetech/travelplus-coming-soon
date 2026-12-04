@@ -80,15 +80,19 @@ body {
   overflow: hidden;
 }
 
-/* Mobile browsers end a fixed `inset: 0` box above their translucent URL bar,
-   so the plain body colour showed behind the bar. On touch screens size it to
-   the large viewport (toolbars hidden) plus the bottom safe area and a margin
-   so the image runs underneath the bar; a fixed box never adds scroll. */
+/* Mobile Safari does not show a position: fixed box under its translucent URL
+   bar: it fills the bar area with a flat colour sampled from the fixed element
+   at that edge. On touch screens the background is part of the page instead
+   (absolute, covering the whole page), so the real image runs under the bar.
+   The page is at least as tall as the large viewport so it always reaches the
+   bottom edge, even when the toolbars are showing. */
 @media (hover: none) and (pointer: coarse) {
+  .coming-soon-page {
+    min-height: 100lvh;
+  }
+
   .coming-soon-background {
-    bottom: auto;
-    height: 100vh;
-    height: calc(100lvh + env(safe-area-inset-bottom, 0px) + 6rem);
+    position: absolute;
   }
 }
 
