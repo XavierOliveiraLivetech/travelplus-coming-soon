@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
 const links = [
   {
@@ -18,11 +18,6 @@ const links = [
     name: "LinkedIn",
     href: "https://www.linkedin.com/company/147038811/",
     Icon: FaLinkedinIn,
-  },
-  {
-    name: "WhatsApp",
-    href: "https://wa.me/+351913447690",
-    Icon: FaWhatsapp,
   },
 ];
 
