@@ -1,7 +1,11 @@
 import { basePath } from "@/lib/basePath";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { preload } from "react-dom";
 import "./globals.css";
+
+/** Google Tag Manager container for travelplus.pt. */
+const GTM_ID = "GTM-5FVKHX86";
 
 const SITE_TITLE = "Travel Plus — Brevemente";
 const SITE_DESCRIPTION =
@@ -56,7 +60,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }
         `}</style>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+
+        {/* Google Tag Manager (snippet supplied for this container). */}
+        <Script id="gtm-init">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="gtm"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        />
+      </body>
     </html>
   );
 }
