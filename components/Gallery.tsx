@@ -28,7 +28,7 @@ const ITEMS: GalleryItem[] = [
   {
     id: "operadores",
     Flow: OperadoresFlow,
-    title: "Operadores integrados... e muito mais",
+    title: "Operadores integrados... e muitos mais",
   },
   {
     id: "proposta",
