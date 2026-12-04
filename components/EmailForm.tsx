@@ -282,7 +282,8 @@ export default function EmailForm() {
         </div>
 
         <p className="email-interest-form-privacy">
-          Ao submeter, aceita a nossa{" "}
+          Ao submeter, aceita que os seus dados sejam tratados de acordo com a
+          nossa{" "}
           <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">
             Política de Privacidade
           </a>
