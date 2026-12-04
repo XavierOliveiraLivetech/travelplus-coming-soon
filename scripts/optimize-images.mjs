@@ -30,6 +30,10 @@ const IMAGES = [
   ["operators/travelplan.png", 432, "logo"],
   ["operators/tui.png", 432, "logo"],
   ["operators/viajartours.png", 432, "logo"],
+  ["operators/tour10.png", 432, "logo"],
+  ["operators/insurebroker.png", 432, "logo"],
+  ["operators/world2meet.png", 432, "logo"],
+  ["operators/kannak.png", 432, "logo"],
 ];
 
 function closestRatioSize(width, height, minWidth) {

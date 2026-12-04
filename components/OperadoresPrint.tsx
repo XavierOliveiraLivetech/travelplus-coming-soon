@@ -48,6 +48,26 @@ const OPERATORS = [
     name: "TUI",
     logo: withBasePath("/sneaks/Operadores/tui.png"),
   },
+  {
+    id: "tour10",
+    name: "Tour10",
+    logo: withBasePath("/sneaks/Operadores/tour10.png"),
+  },
+  {
+    id: "insurebroker",
+    name: "In Sure Broker",
+    logo: withBasePath("/sneaks/Operadores/insurebroker.png"),
+  },
+  {
+    id: "world2meet",
+    name: "World2Meet",
+    logo: withBasePath("/sneaks/Operadores/world2meet.png"),
+  },
+  {
+    id: "kannak",
+    name: "Kannak",
+    logo: withBasePath("/sneaks/Operadores/kannak.png"),
+  },
 ] as const;
 
 export default function OperadoresPrint() {
@@ -58,7 +78,7 @@ export default function OperadoresPrint() {
     <div
       className={styles.root}
       role="img"
-      aria-label="Pré-visualização: operadores integrados — Newblue, Nortravel, Sol Férias, Soltrópico, Viajar Tours, Soltour, Travelplan e TUI"
+      aria-label="Pré-visualização: operadores integrados — Newblue, Nortravel, Sol Férias, Soltrópico, Viajar Tours, Soltour, Travelplan, TUI, Tour10, In Sure Broker, World2Meet e Kannak"
     >
       <div className={styles.scaleHost} ref={hostRef}>
         <motion.div
