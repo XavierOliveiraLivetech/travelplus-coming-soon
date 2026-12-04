@@ -11,7 +11,7 @@ const links = [
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/livetechpt/",
+    href: "https://www.instagram.com/travelplus.pt?hvrq=dWF4ZGNseXJ6OHZj",
     Icon: FaInstagram,
   },
   {
