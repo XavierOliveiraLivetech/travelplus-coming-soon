@@ -6,7 +6,7 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/
 const links = [
   {
     name: "Facebook",
-    href: "https://www.facebook.com/livetech.pt/?locale=pt_PT",
+    href: "https://www.facebook.com/profile.php?id=61597051382353",
     Icon: FaFacebookF,
   },
   {
@@ -16,7 +16,7 @@ const links = [
   },
   {
     name: "LinkedIn",
-    href: "https://pt.linkedin.com/company/livetech-agencia-web",
+    href: "https://www.linkedin.com/company/147038811/",
     Icon: FaLinkedinIn,
   },
   {
