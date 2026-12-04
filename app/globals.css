@@ -80,6 +80,18 @@ body {
   overflow: hidden;
 }
 
+/* Mobile browsers end a fixed `inset: 0` box above their translucent URL bar,
+   so the plain body colour showed behind the bar. On touch screens size it to
+   the large viewport (toolbars hidden) plus the bottom safe area and a margin
+   so the image runs underneath the bar; a fixed box never adds scroll. */
+@media (hover: none) and (pointer: coarse) {
+  .coming-soon-background {
+    bottom: auto;
+    height: 100vh;
+    height: calc(100lvh + env(safe-area-inset-bottom, 0px) + 6rem);
+  }
+}
+
 .coming-soon-background-image {
   position: absolute;
   inset: 0;
