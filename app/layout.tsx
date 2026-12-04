@@ -3,10 +3,28 @@ import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import "./globals.css";
 
+const SITE_TITLE = "Travel Plus — Brevemente";
+const SITE_DESCRIPTION =
+  "A sua próxima aventura está prestes a começar. Registe o seu e-mail e acompanhe todas as novidades da Travel Plus.";
+
 export const metadata: Metadata = {
-  title: "Travel Plus — Brevemente",
-  description:
-    "A sua próxima aventura está prestes a começar. Registe o seu e-mail e acompanhe todas as novidades da Travel Plus.",
+  // Social previews need absolute URLs; the share image comes from app/opengraph-image.png.
+  metadataBase: new URL("https://travelplus.pt"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Travel Plus",
+    locale: "pt_PT",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {
