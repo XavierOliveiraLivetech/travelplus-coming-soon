@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { FormEvent, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-/** GoHighLevel inbound-webhook URL (workflow trigger that adds the lead to the pipeline). */
+/** n8n webhook URL (workflow that adds the lead to the GoHighLevel pipeline). */
 const GHL_WEBHOOK_URL = (process.env.NEXT_PUBLIC_GHL_WEBHOOK_URL ?? "").trim();
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -86,7 +86,15 @@ export default function EmailForm() {
         }),
       });
 
-      if (!response.ok) {
+      // The n8n workflow answers { ok: true } only after the opportunity exists;
+      // anything else (non-2xx, empty or unexpected body) is treated as a failure.
+      const result: unknown = await response.json().catch(() => null);
+      const confirmed =
+        typeof result === "object" &&
+        result !== null &&
+        (result as { ok?: unknown }).ok === true;
+
+      if (!response.ok || !confirmed) {
         showToast("error", GENERIC_ERROR);
         return;
       }
