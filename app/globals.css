@@ -88,20 +88,12 @@ body {
    bottom edge, even when the toolbars are showing. */
 @media (hover: none) and (pointer: coarse) {
   /* At the end of the page Safari stops the scroll with the page above its
-     URL bar; the strip under the bar is the browser canvas, not the page, so
-     it showed the flat body colour. Paint the canvas with the colours along
-     the bottom edge of the background (sand on the left, sea on the right) so
-     it reads as the image continuing. Sampled on an iPhone. */
+     URL bar; the strip under the bar is not the page, and Safari fills it
+     with the page's background-color (it ignores background images there).
+     Use the tone of the bottom edge of the background, sampled on an iPhone,
+     instead of the dark navy body colour. */
   html {
-    background: #0a1628
-      linear-gradient(
-        to right,
-        #3c3438 10%,
-        #34353e 30%,
-        #1c323c 50%,
-        #172c35 70%,
-        #062027 90%
-      );
+    background-color: #1a2e38;
   }
 
   /* With html painting the canvas, a body background would no longer move to
