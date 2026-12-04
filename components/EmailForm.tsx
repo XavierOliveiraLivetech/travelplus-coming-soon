@@ -2,15 +2,63 @@
 
 import SocialLinks from "@/components/SocialLinks";
 import { AnimatePresence, motion } from "motion/react";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 /** n8n webhook URL (workflow that adds the lead to the GoHighLevel pipeline). */
 const GHL_WEBHOOK_URL = (process.env.NEXT_PUBLIC_GHL_WEBHOOK_URL ?? "").trim();
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_PATTERN = /^\+?[\d\s()-]{9,}$/;
 const GENERIC_ERROR = "Erro ao efetuar o registo. Tente novamente.";
+
+type FieldName = "nome" | "telefone" | "email";
+type FieldErrors = Partial<Record<FieldName, string>>;
+
+/**
+ * Same rules as the n8n "Validar dados" node, so a number accepted here is
+ * never rejected by the workflow:
+ * - Portuguese (9 digits, with or without +351): mobile 91/92/93/96 or landline 2x;
+ * - any other country must carry its code with + or 00;
+ * - 8 or more identical digits in a row (e.g. 1111111111) is never a real number.
+ * Returns the number as +<digits>, or null when it is not valid.
+ */
+function normalizePhone(value: string): string | null {
+  let phone = value.replace(/[\s().-]/g, "");
+  if (phone.startsWith("00")) phone = "+" + phone.slice(2);
+  if (/^\d{9}$/.test(phone)) phone = "+351" + phone;
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) return null;
+  if (phone.startsWith("+351") && !/^\+351(9[1236]\d{7}|2\d{8})$/.test(phone)) {
+    return null;
+  }
+  if (/(\d)\1{7,}/.test(phone)) return null;
+  return phone;
+}
+
+function validateField(field: FieldName, value: string): string | undefined {
+  const trimmed = value.trim();
+
+  if (field === "nome") {
+    if (!trimmed) return "Indique o seu nome.";
+    if (trimmed.length < 2) return "O nome deve ter pelo menos 2 caracteres.";
+    if (trimmed.length > 100) return "O nome é demasiado longo.";
+    return undefined;
+  }
+
+  if (field === "telefone") {
+    if (!trimmed) return "Indique o seu telemóvel.";
+    if (!normalizePhone(trimmed)) {
+      return "Telemóvel inválido (ex.: 912345678).";
+    }
+    return undefined;
+  }
+
+  if (!trimmed) return "Indique o seu e-mail.";
+  if (!EMAIL_PATTERN.test(trimmed) || trimmed.length > 254) {
+    return "E-mail inválido (ex.: nome@dominio.pt).";
+  }
+  return undefined;
+}
 
 type FormStatus = "idle" | "loading";
 type ToastTone = "success" | "error";
@@ -28,6 +76,7 @@ export default function EmailForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [toast, setToast] = useState<ToastState>(null);
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -48,25 +97,37 @@ export default function EmailForm() {
     setToast({ tone, message });
   }
 
+  /** Updates a field and, once it has shown an error, re-checks it as the user types. */
+  function handleChange(
+    field: FieldName,
+    value: string,
+    setValue: (value: string) => void,
+  ) {
+    setValue(value);
+    if (errors[field]) {
+      setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
+    }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (
-      !nome.trim() ||
-      !telefone.trim() ||
-      !email.trim() ||
-      status === "loading"
-    ) {
+    if (status === "loading") return;
+
+    const nextErrors: FieldErrors = {
+      nome: validateField("nome", nome),
+      telefone: validateField("telefone", telefone),
+      email: validateField("email", email),
+    };
+    setErrors(nextErrors);
+
+    const firstInvalid = (Object.keys(nextErrors) as FieldName[]).find(
+      (field) => nextErrors[field],
+    );
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
       return;
     }
 
-    if (!EMAIL_PATTERN.test(email.trim())) {
-      showToast("error", "Indique um e-mail válido.");
-      return;
-    }
-    if (!PHONE_PATTERN.test(telefone.trim())) {
-      showToast("error", "Indique um número de telemóvel válido.");
-      return;
-    }
     if (!GHL_WEBHOOK_URL) {
       showToast("error", GENERIC_ERROR);
       return;
@@ -94,6 +155,10 @@ export default function EmailForm() {
         result !== null &&
         (result as { ok?: unknown }).ok === true;
 
+      if (response.status === 400) {
+        showToast("error", "Os dados indicados não são válidos. Verifique os campos e tente novamente.");
+        return;
+      }
       if (!response.ok || !confirmed) {
         showToast("error", GENERIC_ERROR);
         return;
@@ -149,10 +214,7 @@ export default function EmailForm() {
         noValidate
       >
         <div className="email-interest-form-row">
-          <div className="email-interest-form-field">
-            <label className="visually-hidden" htmlFor="nome">
-              Nome
-            </label>
+          <FormField label="Nome" id="nome" error={errors.nome}>
             <input
               id="nome"
               name="nome"
@@ -161,16 +223,15 @@ export default function EmailForm() {
               autoComplete="name"
               value={nome}
               disabled={status === "loading"}
-              onChange={(event) => setNome(event.target.value)}
+              onChange={(event) => handleChange("nome", event.target.value, setNome)}
               placeholder="Nome..."
               className="email-interest-form-input"
+              aria-invalid={errors.nome ? true : undefined}
+              aria-describedby={errors.nome ? "nome-error" : undefined}
             />
-          </div>
+          </FormField>
 
-          <div className="email-interest-form-field">
-            <label className="visually-hidden" htmlFor="telefone">
-              Número de telemóvel
-            </label>
+          <FormField label="Número de telemóvel" id="telefone" error={errors.telefone}>
             <input
               id="telefone"
               name="telefone"
@@ -179,17 +240,16 @@ export default function EmailForm() {
               autoComplete="tel"
               value={telefone}
               disabled={status === "loading"}
-              onChange={(event) => setTelefone(event.target.value)}
+              onChange={(event) => handleChange("telefone", event.target.value, setTelefone)}
               placeholder="Telemóvel..."
               className="email-interest-form-input"
+              aria-invalid={errors.telefone ? true : undefined}
+              aria-describedby={errors.telefone ? "telefone-error" : undefined}
             />
-          </div>
+          </FormField>
         </div>
 
-        <div className="email-interest-form-field">
-          <label className="visually-hidden" htmlFor="email">
-            E-mail
-          </label>
+        <FormField label="E-mail" id="email" error={errors.email}>
           <input
             id="email"
             name="email"
@@ -198,11 +258,13 @@ export default function EmailForm() {
             autoComplete="email"
             value={email}
             disabled={status === "loading"}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(event) => handleChange("email", event.target.value, setEmail)}
             placeholder="E-mail..."
             className="email-interest-form-input"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? "email-error" : undefined}
           />
-        </div>
+        </FormField>
 
         <div className="email-interest-form-actions">
           <SocialLinks />
@@ -220,5 +282,31 @@ export default function EmailForm() {
 
       {toastNode}
     </>
+  );
+}
+
+type FormFieldProps = {
+  label: string;
+  id: FieldName;
+  error?: string;
+  children: ReactNode;
+};
+
+/** Input box with its error message shown just above it (in the gap between fields). */
+function FormField({ label, id, error, children }: FormFieldProps) {
+  return (
+    <div className="email-interest-form-group">
+      {error ? (
+        <p id={`${id}-error`} className="email-interest-form-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <div className={`email-interest-form-field${error ? " is-invalid" : ""}`}>
+        <label className="visually-hidden" htmlFor={id}>
+          {label}
+        </label>
+        {children}
+      </div>
+    </div>
   );
 }
