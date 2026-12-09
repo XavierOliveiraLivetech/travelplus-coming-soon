@@ -1,0 +1,898 @@
+/*
+ * Coming Soon v2. Layout, type scale and spacing follow the Landing Page
+ * (Landing Page/app/site.module.css): hero title, section title/lead,
+ * buttons, section padding and the CTA band are the same values.
+ */
+
+.page {
+  /* How far a paper ground fades into the white next to it */
+  --seam-fade: clamp(5rem, 12vh, 9rem);
+  position: relative;
+  min-height: 100svh;
+  /* The colour glows run across section seams, so the page — not each
+     section — clips them. "clip" (not "hidden") keeps this from becoming a
+     scroll box that focus or find-in-page could shift sideways. */
+  overflow: clip;
+}
+
+.skipLink {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--branco);
+  color: var(--brand-blue);
+  font-size: var(--font-14);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+/* ——— Buttons (landing .primaryButton) ——— */
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.35rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-orange);
+  color: var(--branco);
+  font-size: var(--font-14);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background var(--motion-base) var(--ease-out),
+    color var(--motion-base) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out),
+    border-color var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+}
+
+/* Arrow nudges right on hover, like the landing's footer button */
+.primaryButton svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform var(--motion-base) var(--ease-out);
+}
+
+.primaryButton:hover {
+  background: var(--brand-orange-dark);
+  transform: scale(var(--btn-hover-scale));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-orange) 32%, transparent);
+}
+
+.primaryButton:hover svg {
+  transform: translateX(3px);
+}
+
+.primaryButton:active {
+  transform: scale(var(--btn-press-scale));
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-orange) 22%, transparent);
+}
+
+.primaryButton:focus-visible,
+.social a:focus-visible,
+.footerLinks a:focus-visible,
+.livetech:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand-orange) 70%, transparent);
+  outline-offset: 3px;
+}
+
+/* ——— Hero: light ground + colour blobs (landing proposal look) ——— */
+
+.hero {
+  position: relative;
+  color: var(--ink);
+  /* Paper ground that melts into the white section below instead of
+     ending on a hard line */
+  background: linear-gradient(
+    to bottom,
+    var(--papel) 0,
+    var(--papel) calc(100% - var(--seam-fade)),
+    var(--branco) 100%
+  );
+}
+
+.blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glows sit above every section ground (paper, white) and spill across the
+   seams; content rides above them, the dark band covers them */
+.topBar,
+.heroInner,
+.inner,
+.footerInner {
+  position: relative;
+  z-index: 1;
+}
+
+.blobs span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+/* Glow palette taken from the brand key visual: an orange core melting
+   into yellow, a lighter orange on the edge, a dusty lavender */
+.glowWarm {
+  background: radial-gradient(
+    closest-side,
+    #f39a38 0%,
+    #f6b44e 38%,
+    #fad673 70%,
+    rgb(250 214 115 / 0) 100%
+  );
+  opacity: 0.45;
+}
+
+.glowOrange {
+  background: radial-gradient(closest-side, #f5a45a 0%, rgb(245 164 90 / 0) 100%);
+  opacity: 0.35;
+}
+
+.glowLavender {
+  background: radial-gradient(closest-side, #9c8cc4 0%, #b9add6 50%, rgb(185 173 214 / 0) 100%);
+  opacity: 0.35;
+}
+
+/* Hero: same layout as the key visual — warm top-left, orange on the right
+   edge, lavender low on the right */
+.heroGlowA {
+  top: -16rem;
+  left: -14rem;
+  width: 46rem;
+  height: 46rem;
+}
+
+.heroGlowB {
+  top: 42%;
+  right: -15rem;
+  width: 28rem;
+  height: 28rem;
+  animation-delay: -8s;
+}
+
+.heroGlowC {
+  bottom: -18rem;
+  right: 12%;
+  width: 40rem;
+  height: 40rem;
+  animation-delay: -14s;
+}
+
+/* Phones: glows are sized for wide screens; scale them down so the warm
+   one tints a corner instead of the whole first screen */
+@media (max-width: 40rem) {
+  .heroGlowA,
+  .finaleGlowA,
+  .journeyGlowA {
+    top: -11rem;
+    width: 24rem;
+    height: 24rem;
+  }
+
+  .heroGlowA,
+  .finaleGlowA {
+    left: -12rem;
+  }
+
+  .journeyGlowA {
+    right: -12rem;
+  }
+
+  .heroGlowB,
+  .finaleGlowB {
+    right: -10rem;
+    width: 16rem;
+    height: 16rem;
+  }
+
+  .heroGlowC,
+  .finaleGlowC,
+  .journeyGlowB {
+    width: 24rem;
+    height: 24rem;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(3.75rem, 2.5rem) scale(1.08);
+  }
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) var(--space) 0;
+  animation: rise 0.7s var(--ease-out) both;
+}
+
+.logo {
+  width: auto;
+  height: 2.6rem;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Landing .headerCta (the header's "Pedir adesão") */
+.topCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-orange);
+  color: var(--branco);
+  font-size: var(--font-14);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background var(--motion-base) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+}
+
+.topCta:hover {
+  background: var(--brand-orange-dark);
+  transform: scale(var(--btn-hover-scale));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-orange) 32%, transparent);
+}
+
+.topCta:active {
+  transform: scale(var(--btn-press-scale));
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-orange) 22%, transparent);
+}
+
+.topCta:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand-orange) 70%, transparent);
+  outline-offset: 3px;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: inherit;
+  transition:
+    background var(--motion-base) var(--ease-out),
+    color var(--motion-base) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
+}
+
+.social svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (hover: hover) {
+  /* Landing nav / footer links: brand blue to orange */
+  .socialTop a:hover {
+    color: var(--brand-orange);
+  }
+
+  .socialFooter a:hover {
+    color: var(--brand-orange);
+  }
+}
+
+.social a:active {
+  transform: scale(0.94);
+}
+
+.socialTop {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .socialTop {
+    display: none;
+  }
+}
+
+.heroInner {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(2rem, 6svh, 4rem) var(--space) clamp(3rem, 8svh, 5.5rem);
+}
+
+/* One column (source order): text → demo → form.
+   Two columns: text over form on the left, the demo centred on the right
+   across both rows; the pair on the left stays centred as one block. */
+@media (min-width: 1024px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-areas:
+      "copy visual"
+      "form visual";
+    align-content: center;
+    row-gap: 2rem;
+    min-height: calc(100svh - 4.5rem);
+  }
+
+  .heroCopy {
+    grid-area: copy;
+    align-self: end;
+  }
+
+  .heroForm {
+    grid-area: form;
+    align-self: start;
+  }
+
+  .heroVisual {
+    grid-area: visual;
+    align-self: center;
+  }
+}
+
+.heroCopy {
+  min-width: 0;
+  animation: rise 0.7s var(--ease-out) 80ms both;
+}
+
+/* Landing .heroTitle (on a light ground, so brand blue instead of white) */
+.heroTitle {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(1.8rem, min(6.2vw, 5.6svh), 3.1rem);
+  font-weight: 600;
+  color: var(--brand-blue);
+}
+
+.accent {
+  display: block;
+  color: var(--brand-orange);
+}
+
+/* Landing .heroLead */
+.heroLead {
+  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 1024px) {
+  .heroTitle {
+    max-width: 16ch;
+    font-size: clamp(2rem, min(3.1vw, 6svh), 2.9rem);
+  }
+
+  .heroLead {
+    max-width: 36rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .heroTitle {
+    max-width: 17ch;
+    font-size: clamp(2.3rem, min(2.9vw, 6.4svh), 3.3rem);
+  }
+
+  .heroLead {
+    max-width: 40rem;
+    font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+  }
+}
+
+.heroForm {
+  min-width: 0;
+  animation: rise 0.7s var(--ease-out) 160ms both;
+}
+
+.heroVisual {
+  min-width: 0;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  /* Room for "Preços meramente ilustrativos" under the card */
+  padding-bottom: 2.5rem;
+  animation: rise 0.8s var(--ease-out) 220ms both;
+}
+
+/* Two columns: flush with the right edge the top bar and the sections use */
+@media (min-width: 1024px) {
+  .heroVisual {
+    margin-right: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* ——— Shared sections (landing .sectionInner / .sectionTitle / .sectionLead) ——— */
+
+.section {
+  position: relative;
+  padding: var(--section-pad-y) 0;
+}
+
+/* "Soa familiar?": mirrored — warm glow fills the empty right of the heading,
+   lavender sits low on the left */
+.journeyGlowA {
+  top: -12rem;
+  right: -14rem;
+  width: 40rem;
+  height: 40rem;
+  opacity: 0.38 !important;
+}
+
+.journeyGlowB {
+  bottom: -16rem;
+  left: -12rem;
+  width: 36rem;
+  height: 36rem;
+  animation-delay: -10s;
+}
+
+.inner {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--space);
+}
+
+.head {
+  max-width: 48rem;
+  margin-bottom: var(--section-head-gap);
+}
+
+.kicker {
+  margin: 0 0 0.6rem;
+  font-size: var(--font-12);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-orange-dark);
+}
+
+.kickerOnDark {
+  color: color-mix(in srgb, var(--brand-orange) 60%, var(--branco));
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  color: var(--brand-blue);
+}
+
+.sectionLead {
+  margin: 0.85rem 0 0;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-size: var(--font-18);
+  line-height: 1.55;
+}
+
+/* Landing .sectionTitle / .sectionLead */
+@media (min-width: 1024px) {
+  .sectionTitle {
+    font-size: clamp(1.85rem, 2.6vw, 2.6rem);
+  }
+
+  .sectionLead {
+    max-width: 48rem;
+    font-size: clamp(1.125rem, 1.35vw, 1.3rem);
+  }
+}
+
+/* ——— Dark band (landing .cta + GrowBand) ——— */
+
+.bandSection {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--section-pad-y);
+}
+
+.band {
+  --grow: 1;
+  --grow-ease: calc(1 - (1 - var(--grow)) * (1 - var(--grow)));
+  --grow-inset: clamp(0.75rem, 7vw, 8rem);
+  --grow-radius: clamp(1.25rem, 3vw, 2.5rem);
+  position: relative;
+  isolation: isolate;
+  color: var(--branco);
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand-blue);
+}
+
+@media (min-width: 1490px) {
+  .band::before {
+    clip-path: inset(
+      0 calc(var(--grow-inset) * (1 - var(--grow-ease)))
+        round calc(var(--grow-radius) * (1 - var(--grow-ease)))
+    );
+    will-change: clip-path;
+  }
+}
+
+.bandInner {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: var(--section-pad-y) var(--space);
+}
+
+.bandTitle {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  color: var(--branco);
+}
+
+.bandLead {
+  margin: 0.85rem 0 0;
+  max-width: 36rem;
+  font-size: var(--font-18);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--branco) 82%, transparent);
+}
+
+/* Landing .ctaTitle / .ctaLead (after the base rules above, so they win) */
+@media (min-width: 1024px) {
+  .bandTitle {
+    max-width: 22ch;
+    font-size: clamp(1.85rem, 2.6vw, 2.6rem);
+  }
+
+  .bandLead {
+    max-width: 44rem;
+    font-size: clamp(1.125rem, 1.35vw, 1.3rem);
+  }
+}
+
+@media (min-width: 1400px) {
+  .bandTitle {
+    max-width: 24ch;
+  }
+}
+
+/* ——— Operators + closing call ——— */
+
+.finale {
+  position: relative;
+}
+
+/* Finale: the key visual's layout again, scaled to the band */
+.finaleGlowA {
+  top: -18rem;
+  left: -15rem;
+  width: 38rem;
+  height: 38rem;
+  /* Kept faint: it sits right next to the operator logos */
+  opacity: 0.2;
+}
+
+.finaleGlowB {
+  top: 38%;
+  right: -13rem;
+  width: 24rem;
+  height: 24rem;
+  animation-delay: -8s;
+}
+
+.finaleGlowC {
+  bottom: -17rem;
+  right: 14%;
+  width: 38rem;
+  height: 38rem;
+  animation-delay: -14s;
+}
+
+.operators {
+  /* No bottom padding: the CTA's top padding alone is the gap, so the space
+     band → logos, logos → CTA card and CTA card → footer is the same */
+  padding: calc(var(--section-pad-y) * 1.25) 0 0;
+}
+
+.closing {
+  padding: calc(var(--section-pad-y) * 1.25) 0;
+  /* Paper band that fades in from the white operators above and back out
+     into the white footer: no hard seams on either side */
+  background: linear-gradient(
+    to bottom,
+    var(--branco) 0,
+    var(--papel) var(--seam-fade),
+    var(--papel) calc(100% - var(--seam-fade)),
+    var(--branco) 100%
+  );
+}
+
+.logos {
+  text-align: center;
+}
+
+.logos p {
+  margin: 0;
+  font-size: var(--font-14);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.logos ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem clamp(1.75rem, 4vw, 3rem);
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --logo-h (set per logo in page.tsx) = 1/√(aspect ratio): same area for
+   every logo. --logo-unit is the side of that area's square; a square mark
+   (Solférias: a light mark over fine text) is capped at 95% of it so it
+   doesn't tower over the wordmarks. */
+.logos ul {
+  --logo-unit: 3.8rem;
+}
+
+.logos img {
+  width: auto;
+  height: min(calc(var(--logo-unit) * var(--logo-h, 0.5)), calc(var(--logo-unit) * 0.95));
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition:
+    filter var(--motion-base) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .logos img:hover {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .logos ul {
+    --logo-unit: 3.1rem;
+  }
+}
+
+.more {
+  font-size: var(--font-14);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* The closing call sits on its own card so it reads as the page's last stop:
+   frosted white over the glows, warm-to-lavender tint from the key visual */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: clamp(2.75rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--brand-blue) 8%, var(--linha));
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  background:
+    radial-gradient(
+      120% 140% at 0% 0%,
+      color-mix(in srgb, var(--brand-orange) 12%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      120% 140% at 100% 100%,
+      color-mix(in srgb, var(--brand-blue) 9%, transparent) 0%,
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--branco) 82%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--brand-blue) 6%, transparent),
+    0 24px 60px -24px color-mix(in srgb, var(--brand-blue) 22%, transparent);
+}
+
+.cta .sectionLead {
+  margin-inline: auto;
+}
+
+/* Long title: even lines instead of one word ("viagem?") left alone */
+.cta .sectionTitle {
+  text-wrap: balance;
+}
+
+.ctaButton {
+  margin-top: 1.75rem;
+}
+
+/* ——— Footer ——— */
+
+/* White footer: the paper-toned closing band above sets it off */
+.footer {
+  background: var(--branco);
+  color: var(--ink-muted);
+}
+
+.footerInner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 2.5rem var(--space) calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.footerLogo {
+  width: auto;
+  height: 2.25rem;
+  object-fit: contain;
+}
+
+.socialFooter {
+  justify-self: end;
+  color: var(--ink-soft);
+}
+
+/* The separator rides above the finale's lavender glow, which spills into
+   the footer: its own layer over the glows, and a line with a touch of
+   brand blue, since the plain warm --linha vanished into the lavender */
+.footerBottom {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--brand-blue) 14%, var(--linha));
+  font-size: 0.8125rem;
+}
+
+.copyright {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.livetech {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+}
+
+.footerBottom p {
+  margin: 0;
+}
+
+.footerLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: var(--font-14);
+}
+
+/* Landing .footerList a */
+.footerLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--motion-base) var(--ease-out);
+}
+
+.footerLinks a:hover {
+  color: var(--brand-orange);
+}
+
+/* Narrow screens: copyright + policy don't fit on one row (~360px needed),
+   and the wrap left the link dangling under the copyright. Stack them on
+   purpose instead: policy link first, copyright as the page's last line. */
+@media (max-width: 30rem) {
+  .footerBottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .copyright {
+    justify-content: center;
+  }
+
+  .footerLinks {
+    order: -1;
+  }
+}
+
+/* The Livetech file is white: darkened to the footer's muted grey */
+.livetech img {
+  width: auto;
+  height: 1.6rem;
+  filter: brightness(0);
+  opacity: 0.55;
+  transition: opacity var(--motion-base) var(--ease-out);
+}
+
+.livetech:hover img {
+  opacity: 0.85;
+}
+
+/* Landing: under reduced motion buttons change colour but don't grow or glow */
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .topCta {
+    transition:
+      background var(--motion-fast) var(--ease-out),
+      color var(--motion-fast) var(--ease-out),
+      border-color var(--motion-fast) var(--ease-out);
+  }
+
+  .primaryButton:hover,
+  .primaryButton:active,
+  .topCta:hover,
+  .topCta:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .primaryButton:hover svg {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blobs span,
+  .topBar,
+  .heroCopy,
+  .heroForm,
+  .heroVisual {
+    animation: none;
+  }
+}

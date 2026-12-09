@@ -1,0 +1,300 @@
+/* "Reserve o seu lugar" card — landing tokens (globals.css :root) */
+
+.card {
+  width: 100%;
+  max-width: 32rem;
+  padding: clamp(1.25rem, 2.2vw, 1.6rem);
+  /* White surface like the mockup; elevation does the separating. The demo
+     window sits nearly flat (FlowDemo .card); the form sits clearly in front
+     of it: a tight contact shadow, a wide diffuse navy drop
+     and a broad warm glow that picks up the hero's orange. */
+  position: relative;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-card);
+  /* Same inner glows as the closing CTA card (page.module.css .cta):
+     warm orange from the top-left, lavender from the bottom-right,
+     over frosted white. */
+  background:
+    radial-gradient(
+      120% 140% at 0% 0%,
+      color-mix(in srgb, var(--brand-orange) 12%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      120% 140% at 100% 100%,
+      color-mix(in srgb, var(--brand-blue) 9%, transparent) 0%,
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--branco) 82%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 1px 2px rgb(24 0 72 / 0.06),
+    0 10px 24px -8px rgb(24 0 72 / 0.1),
+    0 40px 120px -16px rgb(24 0 72 / 0.3),
+    0 20px 160px 8px color-mix(in srgb, var(--brand-orange) 24%, transparent);
+  color: var(--ink);
+}
+
+/* Landing /aderir .formTitle */
+.title {
+  margin: 0 0 1.1rem;
+  font-size: var(--font-18);
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--brand-blue);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  min-width: 0;
+}
+
+/* Landing /aderir field label */
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: var(--font-14);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.field input {
+  width: 100%;
+  height: 2.9rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-sm);
+  background: var(--ui-field-bg);
+  color: var(--ink);
+  font-size: var(--font-16);
+  transition:
+    border-color var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out),
+    background var(--motion-base) var(--ease-out);
+}
+
+.field input::placeholder {
+  color: color-mix(in srgb, var(--ink-muted) 70%, transparent);
+}
+
+/* Landing /aderir field focus */
+.field input:focus {
+  /* One 2px orange line: the border plus a 1px ring flush against it,
+     instead of an offset outline that drew a second line outside. */
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 1px var(--brand-orange);
+}
+
+.invalid input {
+  border-color: #f97066;
+  box-shadow: 0 0 0 1px #f97066;
+}
+
+.error,
+.formError {
+  margin: 0.35rem 0 0;
+  font-size: var(--font-12);
+  font-weight: 500;
+  color: #b42318;
+}
+
+.formError {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: #fef3f2;
+  color: #b42318;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.95rem 1.35rem;
+  border: 0;
+  /* Landing .primaryButton */
+  border-radius: var(--radius-sm);
+  background: var(--brand-orange);
+  color: var(--branco);
+  font-size: var(--font-14);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background var(--motion-base) var(--ease-out),
+    color var(--motion-base) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out),
+    border-color var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+}
+
+.submitIcon {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform var(--motion-base) var(--ease-out);
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--brand-orange-dark);
+  transform: scale(var(--btn-hover-scale));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-orange) 45%, transparent);
+}
+
+.submit:hover:not(:disabled) .submitIcon {
+  transform: translateX(3px);
+}
+
+.submit:active:not(:disabled) {
+  transform: scale(var(--btn-press-scale));
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-orange) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit:hover:not(:disabled),
+  .submit:active:not(:disabled) {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .submit:hover:not(:disabled) .submitIcon {
+    transform: none;
+  }
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 3px;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.privacy {
+  margin: 0.75rem 0 0;
+  font-size: var(--font-12);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.privacy a {
+  color: var(--ink-soft);
+  text-underline-offset: 2px;
+}
+
+/* Form and confirmation share one grid cell: the (hidden) form sets the
+   height, so the card never shrinks after a successful submit. */
+.stack {
+  display: grid;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.formLayer {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.layerHidden {
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    visibility 0s linear 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formLayer,
+  .layerHidden {
+    transform: none;
+    transition: none;
+  }
+}
+
+.done {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.again {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ui-selected-line);
+  border-radius: var(--radius-sm);
+  background: var(--branco);
+  color: var(--brand-blue);
+  font-size: var(--font-14);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-base) var(--ease-out),
+    background var(--motion-base) var(--ease-out);
+}
+
+.again:hover {
+  border-color: var(--brand-blue);
+  background: var(--ui-violet-soft);
+}
+
+.again:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.againIcon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.doneIcon {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #12b76a;
+}
+
+.doneTitle {
+  margin: 0.4rem 0 0;
+  font-size: var(--font-20);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.doneText {
+  margin: 0;
+  max-width: 24rem;
+  font-size: var(--font-14);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 520px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

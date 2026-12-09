@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate project (new Coming Soon version), linted on its own.
+    "v2/**",
   ]),
 ]);
 

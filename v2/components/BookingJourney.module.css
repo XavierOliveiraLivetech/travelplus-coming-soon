@@ -1,0 +1,451 @@
+/*
+ * "Soa familiar?" journey: four steps, each with a fragment showing its
+ * problem. Every animated piece starts at its step's turn:
+ *   delay = step index × --step-ms + the piece's own --at.
+ * Before [data-on] (and under reduced motion) pieces show their final frame.
+ */
+
+.journey {
+  display: grid;
+  gap: clamp(1.25rem, 2vw, 1.75rem) clamp(1rem, 1.5vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .journey {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Each step spans three rows of the list (visual, title, text) and passes
+ * them down with subgrid, so titles and texts of steps on the same line share
+ * rows: a one-line title takes as much room as the longest one next to it.
+ */
+.step {
+  --delay: calc(var(--i) * var(--step-ms));
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+}
+
+/* ——— Card ——— */
+
+.card {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  padding: clamp(1.15rem, 1.6vw, 1.4rem);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-card);
+  background: var(--branco);
+  box-shadow: var(--ui-card-shadow);
+}
+
+.visual {
+  display: flex;
+  align-items: center;
+  height: 9.5rem;
+  margin: 0 0 1.1rem;
+  padding: 0.8rem;
+  border-radius: var(--ui-radius-box);
+  background: var(--papel);
+  font-size: var(--font-12);
+  line-height: 1.35;
+  overflow: hidden;
+}
+
+/* Landing StepsJourney .stepTitleText / .stepHeading */
+.title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.25;
+  color: var(--brand-blue);
+}
+
+/* Landing StepsJourney .stepBody */
+.body {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.3vw, 1rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ——— Shared entrance helpers ——— */
+
+.journey[data-on] .in {
+  animation: in 420ms var(--ease-out) calc(var(--delay) + var(--at, 0ms)) both;
+}
+
+.journey[data-on] .pop {
+  animation: pop 480ms cubic-bezier(0.34, 1.4, 0.64, 1)
+    calc(var(--delay) + var(--at, 0ms)) both;
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.3rem) scale(0.9);
+  }
+}
+
+/* ——— 1. Pages: one browser window per operator, cascading ——— */
+
+.pages {
+  /* step-y = bar height, so every page's operator bar stays in view */
+  --bar: 1.3rem;
+  --step-x: 1.35rem;
+  --step-y: var(--bar);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.page {
+  position: absolute;
+  top: calc(var(--i) * var(--step-y));
+  left: calc(var(--i) * var(--step-x));
+  width: calc(100% - 3 * var(--step-x));
+  height: calc(100% - 3 * var(--step-y));
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-ctl);
+  background: var(--branco);
+  box-shadow: 0 6px 14px -8px rgb(24 0 72 / 0.25);
+  overflow: hidden;
+}
+
+.pageBar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: var(--bar);
+  padding: 0 0.45rem;
+  border-bottom: 1px solid var(--ui-line);
+  background: var(--ui-field-bg);
+}
+
+.pageDots {
+  display: flex;
+  gap: 0.18rem;
+}
+
+.pageDots i {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand-blue) 18%, var(--branco));
+}
+
+.page .pageLogo {
+  width: 3.2rem;
+  height: 0.8rem;
+  place-items: center start;
+}
+
+.page .pageLogo img {
+  object-position: left center;
+}
+
+.pageBody {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.45rem;
+}
+
+.pageSearch {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.pageSearch i,
+.pageSearch b {
+  height: 0.9rem;
+  border-radius: 0.25rem;
+}
+
+.pageSearch i {
+  flex: 1;
+  border: 1px solid var(--ui-line);
+}
+
+.pageSearch b {
+  flex: 0 0 1.6rem;
+  background: var(--brand-blue);
+}
+
+.pageLines {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pageLines i {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--ui-field-bg);
+}
+
+.pageLines i:nth-child(2) {
+  width: 70%;
+}
+
+/* ——— 2. Versions ——— */
+
+.files {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-ctl);
+  background: var(--branco);
+  color: var(--ink-muted);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.file svg {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.file > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileLast {
+  border-color: var(--ui-selected-line);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.fileLast svg {
+  color: var(--brand-orange);
+}
+
+/* Struck through once the next version arrives */
+.strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-muted);
+}
+
+.journey[data-on] .strike {
+  animation: strike 1ms linear calc(var(--delay) + var(--at, 0ms)) both;
+}
+
+@keyframes strike {
+  from {
+    text-decoration-color: transparent;
+  }
+}
+
+/* ——— 3. Chat ——— */
+
+.chat {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.bubbleOut,
+.bubbleIn {
+  display: grid;
+  gap: 0.15rem;
+  max-width: 85%;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.8rem;
+}
+
+.bubbleOut {
+  justify-self: end;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.35rem;
+  align-items: center;
+  border-bottom-right-radius: 0.2rem;
+  background: var(--brand-blue);
+  color: var(--branco);
+}
+
+.bubbleOut small {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  color: color-mix(in srgb, var(--branco) 70%, transparent);
+  font-size: 0.62rem;
+}
+
+.bubbleIn {
+  border-bottom-left-radius: 0.2rem;
+  border: 1px solid var(--ui-line);
+  background: var(--branco);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bubbleIn small {
+  color: var(--ink-muted);
+  font-size: 0.62rem;
+  font-weight: 400;
+}
+
+.gap {
+  justify-self: center;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ui-orange-soft);
+  color: var(--brand-orange-dark);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+/* Typing dots, then the reply in the same spot */
+.replySlot {
+  display: grid;
+  justify-items: start;
+}
+
+.replySlot > * {
+  grid-area: 1 / 1;
+}
+
+.typing {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--ui-line);
+  background: var(--branco);
+  opacity: 0;
+}
+
+.typing i {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.journey[data-on] .typing {
+  animation: typing 900ms linear calc(var(--delay) + var(--at, 0ms)) both;
+}
+
+.journey[data-on] .typing i {
+  animation: dot 600ms var(--ease-in-out) calc(var(--delay) + var(--at, 0ms)) 2;
+}
+
+.journey[data-on] .typing i:nth-child(2) {
+  animation-delay: calc(var(--delay) + var(--at, 0ms) + 120ms);
+}
+
+.journey[data-on] .typing i:nth-child(3) {
+  animation-delay: calc(var(--delay) + var(--at, 0ms) + 240ms);
+}
+
+@keyframes typing {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@keyframes dot {
+  50% {
+    transform: translateY(-0.2rem);
+  }
+}
+
+/* ——— 4. Closed ——— */
+
+.phone {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.closedPill {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--brand-blue);
+  color: var(--branco);
+  font-weight: 600;
+}
+
+.closedPill svg {
+  color: color-mix(in srgb, var(--brand-orange) 70%, var(--branco));
+}
+
+.notice {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-ctl);
+  background: var(--branco);
+  box-shadow: 0 10px 24px -14px rgb(24 0 72 / 0.35);
+  color: var(--ink);
+}
+
+.notice b {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.noAnswer {
+  justify-self: end;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #fef3f2;
+  color: #b42318;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey[data-on] * {
+    animation: none !important;
+  }
+}
