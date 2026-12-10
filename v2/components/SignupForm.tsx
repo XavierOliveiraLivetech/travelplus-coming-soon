@@ -12,26 +12,39 @@ const GHL_WEBHOOK_URL = (process.env.NEXT_PUBLIC_GHL_WEBHOOK_URL ?? "").trim();
 const PRIVACY_POLICY_URL = "https://www.livetech.pt/pt/politica-de-privacidade/";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** RNAVT (Registo Nacional das Agências de Viagens e Turismo): optional, digits only. */
+const RNAVT_MAX_DIGITS = 10;
 const GENERIC_ERROR = "Não foi possível reservar o teu lugar. Tenta novamente.";
 
-type FieldName = "nome" | "email" | "telefone";
+type FieldName = "nome" | "email" | "telefone" | "rnavt";
 type FieldErrors = Partial<Record<FieldName, string>>;
 
-/** The form's inputs, in order. `full`: spans both columns. */
+/** The form's inputs, in order (two per row). `required`: shows the * mark. */
 const FIELDS: {
   name: FieldName;
   label: string;
   type: string;
   autoComplete: string;
   placeholder: string;
-  full?: boolean;
+  required?: boolean;
+  inputMode?: "numeric";
+  maxLength?: number;
 }[] = [
-  { name: "nome", label: "Nome", type: "text", autoComplete: "name", placeholder: "O teu nome", full: true },
-  { name: "email", label: "E-mail", type: "email", autoComplete: "email", placeholder: "nome@agencia.pt" },
-  { name: "telefone", label: "Telemóvel", type: "tel", autoComplete: "tel", placeholder: "912 345 678" },
+  { name: "nome", label: "Nome", type: "text", autoComplete: "name", placeholder: "Insere o teu nome...", required: true },
+  {
+    name: "rnavt",
+    label: "RNAVT",
+    type: "text",
+    inputMode: "numeric",
+    maxLength: RNAVT_MAX_DIGITS,
+    autoComplete: "off",
+    placeholder: "RNAVT da agência...",
+  },
+  { name: "email", label: "E-mail", type: "email", autoComplete: "email", placeholder: "Insere o teu e-mail...", required: true },
+  { name: "telefone", label: "Telemóvel", type: "tel", autoComplete: "tel", placeholder: "Insere o teu número...", required: true },
 ];
 
-const EMPTY_VALUES: Record<FieldName, string> = { nome: "", email: "", telefone: "" };
+const EMPTY_VALUES: Record<FieldName, string> = { nome: "", email: "", telefone: "", rnavt: "" };
 
 /**
  * Same rules as the n8n "Validar dados" node (and the current Coming Soon
@@ -58,6 +71,13 @@ function validateField(field: FieldName, value: string): string | undefined {
     if (!trimmed) return "Indica o teu nome.";
     if (trimmed.length < 2) return "O nome deve ter pelo menos 2 caracteres.";
     if (trimmed.length > 100) return "O nome é demasiado longo.";
+    return undefined;
+  }
+
+  if (field === "rnavt") {
+    if (!trimmed) return undefined;
+    if (!/^\d+$/.test(trimmed)) return "O RNAVT só pode ter números.";
+    if (trimmed.length > RNAVT_MAX_DIGITS) return "O RNAVT é demasiado longo.";
     return undefined;
   }
 
@@ -91,6 +111,8 @@ export function SignupForm({ id }: { id?: string }) {
   const fieldId = (field: FieldName) => `${uid}-${field}`;
 
   function handleChange(field: FieldName, value: string) {
+    // RNAVT is numeric: drop anything that is not a digit (typed or pasted).
+    if (field === "rnavt") value = value.replace(/\D/g, "");
     setValues((current) => ({ ...current, [field]: value }));
     // Once a field has shown an error, re-check it as the visitor types.
     if (errors[field]) {
@@ -128,6 +150,7 @@ export function SignupForm({ id }: { id?: string }) {
           name: values.nome.trim(),
           phone: values.telefone.trim(),
           email: values.email.trim(),
+          rnavt: values.rnavt.trim(),
           source: "Coming Soon",
         }),
       });
@@ -186,7 +209,7 @@ export function SignupForm({ id }: { id?: string }) {
           <h2 className={styles.title}>Reserva o teu lugar</h2>
 
           <div className={styles.fields}>
-            {FIELDS.map(({ name, label, full, ...input }) => {
+            {FIELDS.map(({ name, label, required, ...input }) => {
               const inputId = fieldId(name);
               const error = errors[name];
               return (
@@ -195,12 +218,13 @@ export function SignupForm({ id }: { id?: string }) {
                   label={label}
                   id={inputId}
                   error={error}
-                  className={full ? styles.full : undefined}
+                  required={required}
                 >
                   <input
                     id={inputId}
                     name={name}
                     {...input}
+                    aria-required={required || undefined}
                     value={values[name]}
                     disabled={loading}
                     onChange={(e) => handleChange(name, e.target.value)}
@@ -211,6 +235,10 @@ export function SignupForm({ id }: { id?: string }) {
               );
             })}
           </div>
+
+          <p className={styles.legend}>
+            <span className={styles.requiredMark} aria-hidden>*</span> Campos obrigatórios
+          </p>
 
           {formError ? (
             <p className={styles.formError} role="alert">
@@ -266,18 +294,25 @@ function Field({
   label,
   id,
   error,
-  className,
+  required,
   children,
 }: {
   label: string;
   id: string;
   error?: string;
-  className?: string;
+  required?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className={cx(styles.field, error && styles.invalid, className)}>
-      <label htmlFor={id}>{label}</label>
+    <div className={cx(styles.field, error && styles.invalid)}>
+      <label htmlFor={id}>
+        {label}
+        {required ? (
+          <span className={styles.requiredMark} aria-hidden>
+            {" "}*
+          </span>
+        ) : null}
+      </label>
       {children}
       {error ? (
         <p id={`${id}-error`} className={styles.error}>
