@@ -45,19 +45,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build static site
+      # The live page is v2. It has no node_modules of its own and uses the
+      # ones installed above, in the root folder.
+      - name: Build static site (v2)
+        working-directory: v2
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
           NEXT_PUBLIC_GHL_WEBHOOK_URL: ${{ vars.NEXT_PUBLIC_GHL_WEBHOOK_URL }}
 
       - name: Ensure .nojekyll
-        run: touch out/.nojekyll
+        run: touch v2/out/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: v2/out
 
   deploy:
     needs: build
