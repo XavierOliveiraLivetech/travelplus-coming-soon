@@ -1,8 +1,7 @@
 /* ——— "Tudo numa plataforma" demo for the problem section ——— */
 
 /* Landing Page design tokens, scoped here so they don't touch the Coming Soon theme */
-.visual,
-.motionToggle {
+.visual {
   --brand-blue: #180048;
   --brand-orange: #d87020;
   --brand-orange-dark: #b85c18;
@@ -83,7 +82,11 @@
   border-radius: var(--ui-radius-card);
   background: var(--branco);
   overflow: hidden;
-  box-shadow: var(--ui-card-shadow);
+  /* Deliberately flatter than --ui-card-shadow: the signup form beside it
+     carries the strong elevation, so the demo reads as background. */
+  box-shadow:
+    0 1px 2px rgb(24 0 72 / 0.03),
+    0 12px 28px -18px rgb(24 0 72 / 0.12);
 }
 
 /* Visitor paused the demo (MotionToggle): every running animation holds. */
@@ -94,12 +97,16 @@
   animation-play-state: paused !important;
 }
 
-/* Pause / play badge just under the demo's right edge, clear of its content */
-.motionToggle {
+/* "Preços meramente ilustrativos": just under the card's right edge */
+.priceNote {
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0.25rem;
-  z-index: 2;
+  margin: 0;
+  line-height: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 /* ——— Embedded: fills a parent frame (Coming Soon gallery window) ——— */
@@ -147,13 +154,6 @@
   overflow: hidden;
 }
 
-.embedded .motionToggle {
-  top: auto;
-  bottom: 0.4rem;
-  right: auto;
-  left: 0.4rem;
-}
-
 /* ——— App bar: logo + flow stepper ——— */
 
 .appBar {
@@ -181,6 +181,13 @@
   width: auto;
   height: 1.55rem;
   object-fit: contain;
+}
+
+/* Gallery windows on phones: the card is scaled down by --fit (about 0.5),
+   which shrank the logo to ~12px. Divide by the fit so it shows at a real
+   1.35rem, like the pause button next to it keeps its real size. */
+.visual[data-narrow] .logo {
+  height: calc(1.35rem / var(--fit, 1));
 }
 
 .stepper {
@@ -256,12 +263,12 @@
 
 .stepActive {
   padding-right: 0.6rem;
-  background: var(--orange-soft);
-  color: var(--brand-orange-dark);
+  background: var(--violet-soft);
+  color: var(--brand-blue);
 }
 
 .stepActive .stepIcon {
-  background: var(--brand-orange);
+  background: var(--brand-blue);
   color: var(--branco);
 }
 
@@ -304,6 +311,20 @@
 
   .stepLabel {
     font-size: 0.625rem;
+  }
+}
+
+/* Too narrow for logo + 5 step pills + the pause button (the widest case,
+   "Passageiros" active, needs ~20rem): drop the pills. The progress bar
+   under the app bar still shows where the flow is, and the pause button
+   stays at the right end. */
+@container (max-width: 20.5rem) {
+  .stepper {
+    display: none;
+  }
+
+  .stepper:not([hidden]) + .barAction {
+    margin-left: auto;
   }
 }
 
@@ -426,9 +447,9 @@
 .btnPrimary {
   min-height: 2.15rem;
   padding: 0 1rem;
-  background: var(--brand-orange);
+  background: var(--brand-blue);
   color: var(--branco);
-  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--brand-orange) 70%, transparent);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--brand-blue) 70%, transparent);
 }
 
 .btnPrimary svg {
@@ -441,8 +462,8 @@
   min-height: 1.85rem;
   padding: 0 0.7rem;
   font-weight: 600;
-  background: var(--orange-soft);
-  color: var(--brand-orange-dark);
+  background: var(--violet-soft);
+  color: var(--brand-blue);
   font-size: 0.75rem;
 }
 
@@ -692,7 +713,7 @@
   }
   35% {
     transform: scale(0.94);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-orange) 30%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-blue) 22%, transparent);
   }
   100% {
     transform: scale(1);
@@ -890,6 +911,26 @@
   .opLogo {
     width: 3.3rem;
   }
+}
+
+/* Gallery window on phones (data-narrow): the scene is scaled down to about
+   half, so the operator chips get bigger — an even 4 × 2 grid of wider,
+   taller chips instead of 5 + 3 small ones */
+.visual[data-narrow] .opChips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.visual[data-narrow] .opChip {
+  height: 2.6rem;
+  padding: 0 0.5rem;
+}
+
+.visual[data-narrow] .opChip .opLogo {
+  width: 100%;
+  max-width: 5.5rem;
+  height: 1.8rem;
 }
 
 /* Fixed grid track so the image's 100% height resolves (square logos stay inside) */
@@ -1270,13 +1311,13 @@
 /* Final (static) state: the picked insurance is selected — same look as
    the selected plan in "Como funciona" (light brand-purple fill + brand check) */
 .insurancePick {
-  border-color: color-mix(in srgb, var(--brand-orange) 45%, var(--linha));
+  border-color: color-mix(in srgb, var(--brand-blue) 30%, var(--linha));
   background: var(--branco);
 }
 
 .insurancePick .insuranceBtn {
-  background: var(--orange-soft);
-  color: var(--brand-orange-dark);
+  background: var(--violet-soft);
+  color: var(--brand-blue);
 }
 
 .insurancePick .btnIdle {
@@ -1462,7 +1503,9 @@
   display: grid;
   justify-self: start;
   align-self: flex-start;
-  min-width: 18rem;
+  /* 18rem where it fits; never wider than the scene on small phones */
+  min-width: min(18rem, 100%);
+  max-width: 100%;
   border: 1px solid var(--linha);
   border-radius: var(--ui-radius-box);
   background: var(--branco);
@@ -1650,7 +1693,7 @@
   border-radius: 50%;
   background: var(--success);
   color: var(--branco);
-  box-shadow: 0 0 0 6px var(--success-soft);
+  box-shadow: 0 0 0 6px var(--ui-violet-soft);
 }
 
 .successIcon svg {
@@ -1725,9 +1768,13 @@
     grid-area: name;
   }
 
+  /* Fixed-width price column, right-aligned, so "+70€" and "+100€" don't
+     push the buttons to different x positions */
   .insurancePrice {
     grid-area: price;
+    min-width: 3.1rem;
     margin-top: 0;
+    text-align: right;
     white-space: nowrap;
   }
 
@@ -1736,9 +1783,10 @@
     display: none;
   }
 
+  /* Same width on every row, wide enough for "✓ Selecionado" too */
   .insuranceBtn {
     grid-area: btn;
-    min-width: 4.6rem;
+    width: 5.4rem;
     margin-top: 0;
     padding-inline: 0.4rem;
   }

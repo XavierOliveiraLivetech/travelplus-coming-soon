@@ -3,26 +3,24 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import {
-  LuCalendarDays,
-  LuCheck,
-  LuCreditCard,
-  LuGift,
-  LuLayers,
-  LuSearch,
-  LuShieldCheck,
-  LuUser,
-  LuUsers,
-} from "react-icons/lu";
+  FaCheck,
+  FaGift,
+  FaLayerGroup,
+  FaMagnifyingGlass,
+  FaRegCalendarDays,
+  FaRegCreditCard,
+  FaRegUser,
+  FaShieldHalved,
+  FaUserGroup,
+} from "react-icons/fa6";
 import type { CssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
+import { OPERATORS, OP_BY_ID, type OperatorId } from "@/lib/operators";
 import { FlowDemo, type FlowDemoProps, type FlowScene } from "./FlowDemo";
 import {
   Cursor,
   FIELD_GAP,
   Field,
-  OPERATORS,
-  OP_BY_ID,
-  type OperatorId,
   OperatorLogo,
   Typed,
   focusVars,
@@ -108,13 +106,17 @@ const SEARCH_FIELDS: { label: string; text: string; icon?: ReactNode }[] = [
   {
     label: "Data de ida",
     text: "21/01 · 7 noites",
-    icon: <LuCalendarDays aria-hidden className={styles.fieldIcon} />,
+    icon: <FaRegCalendarDays aria-hidden className={styles.fieldIcon} />,
   },
   { label: "Passageiros", text: "2 adultos" },
 ];
 
 /** The cursor heads for "Pesquisar" once the operator logos have popped in. */
 const SEARCH_CURSOR = 1200;
+
+/** Operators in the search form: all but Tour10, In Sure Broker, World2Meet and Kannak. */
+const HIDDEN_OPS = new Set<string>(["tour10", "insurebroker", "world2meet", "kannak"]);
+const SEARCH_OPERATORS = OPERATORS.filter((op) => !HIDDEN_OPS.has(op.id));
 const SEARCH_PRESS = SEARCH_CURSOR + 650;
 
 function SearchScene() {
@@ -132,12 +134,12 @@ function SearchScene() {
         <span className={styles.connectedHead}>
           <small>Operadores</small>
           <span className={styles.chipSuccess}>
-            <LuCheck aria-hidden />
+            <FaCheck aria-hidden />
             Todos
           </span>
         </span>
         <span className={styles.opChips}>
-          {OPERATORS.map((op, i) => (
+          {SEARCH_OPERATORS.map((op, i) => (
             <span
               key={op.id}
               className={styles.opChip}
@@ -153,10 +155,10 @@ function SearchScene() {
           className={styles.searching}
           style={{ "--at": `${SEARCH_PRESS + 150}ms` } as CssVars}
         >
-          <i />A pesquisar em {OPERATORS.length} operadores
+          <i />A pesquisar em {SEARCH_OPERATORS.length} operadores
         </span>
         <span
-          className={`${styles.btnPrimary} ${styles.pressable}`}
+          className={cx(styles.btnPrimary, styles.pressable)}
           style={{ "--press": `${SEARCH_PRESS}ms` } as CssVars}
         >
           Pesquisar
@@ -181,7 +183,7 @@ function ResultsScene() {
           {RESULTS.map((r, i) => (
             <div
               key={r.op}
-              className={`${styles.resultRow} ${i === 0 ? styles.resultPick : ""}`}
+              className={cx(styles.resultRow, i === 0 && styles.resultPick)}
               style={{ "--at": `${900 + i * 110}ms` } as CssVars}
             >
               <span className={styles.resultText}>
@@ -192,7 +194,7 @@ function ResultsScene() {
                 <b>{r.total}</b>
               </span>
               <span
-                className={`${styles.btnSoft} ${i === 0 ? styles.pressable : ""}`}
+                className={cx(styles.btnSoft, i === 0 && styles.pressable)}
                 style={i === 0 ? ({ "--press": "5050ms" } as CssVars) : undefined}
               >
                 Reservar
@@ -258,7 +260,7 @@ function ExtrasScene() {
       <div className={styles.block}>
         <span className={styles.blockHead}>
           <span className={styles.panelIcon}>
-            <LuShieldCheck aria-hidden />
+            <FaShieldHalved aria-hidden />
           </span>
           <span className={styles.panelText}>
             <b>Seguro</b>
@@ -288,7 +290,7 @@ function ExtrasScene() {
                 <span className={styles.btnIdle}>Selecionar</span>
                 {i === INSURANCE_PICK ? (
                   <span className={styles.btnDone}>
-                    <LuCheck aria-hidden />
+                    <FaCheck aria-hidden />
                     Selecionado
                   </span>
                 ) : null}
@@ -304,7 +306,7 @@ function ExtrasScene() {
       <div className={styles.block}>
         <span className={styles.blockHead}>
           <span className={styles.panelIcon}>
-            <LuGift aria-hidden />
+            <FaGift aria-hidden />
           </span>
           <span className={styles.panelText}>
             <b>Extras</b>
@@ -323,7 +325,7 @@ function ExtrasScene() {
               }
             >
               <span className={styles.extraBox}>
-                <LuCheck aria-hidden />
+                <FaCheck aria-hidden />
                 {i === 0 ? (
                   <Cursor at={EXTRAS_CURSOR.at} from={EXTRAS_CURSOR.from} chain />
                 ) : null}
@@ -339,7 +341,7 @@ function ExtrasScene() {
 
       <div className={styles.sceneFoot}>
         <span
-          className={`${styles.btnPrimary} ${styles.pressable}`}
+          className={cx(styles.btnPrimary, styles.pressable)}
           style={{ "--press": "6700ms" } as CssVars}
         >
           Continuar
@@ -361,39 +363,39 @@ function PassengersScene() {
       {PASSENGERS.map((pax, p) => {
         let at = pax.at;
         return (
-        <div key={pax.first} className={styles.block}>
-          <span className={styles.blockHead}>
-            <span className={styles.panelIcon}>
-              <LuUser aria-hidden />
+          <div key={pax.first} className={styles.block}>
+            <span className={styles.blockHead}>
+              <span className={styles.panelIcon}>
+                <FaRegUser aria-hidden />
+              </span>
+              <span className={styles.panelText}>
+                <b>Passageiro {p + 1}</b>
+              </span>
             </span>
-            <span className={styles.panelText}>
-              <b>Passageiro {p + 1}</b>
-            </span>
-          </span>
-          <div className={styles.passengerFields}>
-            {PASSENGER_FIELDS.map((field) => {
-              const text = pax[field.key];
-              const fieldAt = at;
-              at += typingMs(text) + FIELD_GAP;
-              return (
-                <span
-                  key={field.label}
-                  className={styles.input}
-                  style={focusVars(text, fieldAt)}
-                >
-                  <small>{field.label}</small>
-                  <Typed text={text} at={fieldAt} />
-                </span>
-              );
-            })}
+            <div className={styles.passengerFields}>
+              {PASSENGER_FIELDS.map((field) => {
+                const text = pax[field.key];
+                const fieldAt = at;
+                at += typingMs(text) + FIELD_GAP;
+                return (
+                  <span
+                    key={field.label}
+                    className={styles.input}
+                    style={focusVars(text, fieldAt)}
+                  >
+                    <small>{field.label}</small>
+                    <Typed text={text} at={fieldAt} />
+                  </span>
+                );
+              })}
+            </div>
           </div>
-        </div>
         );
       })}
 
       <div className={styles.sceneFoot}>
         <span
-          className={`${styles.btnPrimary} ${styles.pressable}`}
+          className={cx(styles.btnPrimary, styles.pressable)}
           style={{ "--press": "4100ms" } as CssVars}
         >
           Continuar
@@ -433,7 +435,7 @@ function PaymentScene() {
         {PAY_METHODS.map((name, i) => (
           <span
             key={name}
-            className={`${styles.method} ${i === 0 ? styles.methodPick : ""}`}
+            className={cx(styles.method, i === 0 && styles.methodPick)}
             style={{ "--at": `${100 + i * 140}ms` } as CssVars}
           >
             <span className={styles.radio}>
@@ -450,7 +452,7 @@ function PaymentScene() {
           <b>{FINAL_TOTAL}</b>
         </span>
         <span
-          className={`${styles.btnPrimary} ${styles.pressable}`}
+          className={cx(styles.btnPrimary, styles.pressable)}
           style={{ "--press": "2700ms" } as CssVars}
         >
           Confirmar
@@ -460,7 +462,7 @@ function PaymentScene() {
 
       <div className={styles.success}>
         <span className={styles.successIcon}>
-          <LuCheck aria-hidden />
+          <FaCheck aria-hidden />
         </span>
         <b>Reserva confirmada</b>
       </div>
@@ -469,11 +471,11 @@ function PaymentScene() {
 }
 
 const SCENES: FlowScene[] = [
-  { key: "search", label: "Pesquisa", icon: LuSearch, ms: 3400, View: SearchScene },
-  { key: "results", label: "Operadores", icon: LuLayers, ms: 6200, View: ResultsScene },
-  { key: "extras", label: "Extras", icon: LuShieldCheck, ms: 7800, View: ExtrasScene },
-  { key: "passengers", label: "Passageiros", icon: LuUsers, ms: 5000, View: PassengersScene },
-  { key: "payment", label: "Pagamento", icon: LuCreditCard, ms: 5600, View: PaymentScene },
+  { key: "search", label: "Pesquisa", icon: FaMagnifyingGlass, ms: 3400, View: SearchScene },
+  { key: "results", label: "Operadores", icon: FaLayerGroup, ms: 6200, View: ResultsScene },
+  { key: "extras", label: "Extras", icon: FaShieldHalved, ms: 7800, View: ExtrasScene },
+  { key: "passengers", label: "Passageiros", icon: FaUserGroup, ms: 5000, View: PassengersScene },
+  { key: "payment", label: "Pagamento", icon: FaRegCreditCard, ms: 5600, View: PaymentScene },
 ];
 
 export function PlatformFlow(props: FlowDemoProps) {

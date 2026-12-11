@@ -1,10 +1,11 @@
 "use client";
 
-import { LuLayers } from "react-icons/lu";
+import { FaLayerGroup } from "react-icons/fa6";
 import type { CssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
 import { FlowDemo, type FlowDemoProps, type FlowScene } from "./FlowDemo";
-import { OPERATORS, OperatorLogo, flowStyles as f } from "./kit";
+import { OPERATORS } from "@/lib/operators";
+import { OperatorLogo, flowStyles as f } from "./kit";
 import s from "./scenes.module.css";
 
 /** "Operadores integrados": the operators' logos, popping in one by one. */
@@ -29,7 +30,7 @@ function LogosScene() {
 }
 
 const SCENES: FlowScene[] = [
-  { key: "logos", label: "Operadores", icon: LuLayers, ms: 5000, View: LogosScene },
+  { key: "logos", label: "Operadores", icon: FaLayerGroup, ms: 5000, View: LogosScene },
 ];
 
 export function OperadoresFlow(props: FlowDemoProps) {

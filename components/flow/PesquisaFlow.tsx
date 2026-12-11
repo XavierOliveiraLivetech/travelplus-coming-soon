@@ -2,25 +2,25 @@
 
 import type { IconType } from "react-icons";
 import {
-  LuBed,
-  LuBedDouble,
-  LuBaby,
-  LuCheck,
-  LuChevronLeft,
-  LuChevronRight,
-  LuCircleCheck,
-  LuCirclePlus,
-  LuCoffee,
-  LuSnowflake,
-  LuSoup,
-  LuUmbrella,
-  LuX,
-} from "react-icons/lu";
+  FaBaby,
+  FaBed,
+  FaBowlFood,
+  FaCheck,
+  FaChevronLeft,
+  FaChevronRight,
+  FaCirclePlus,
+  FaMugHot,
+  FaRegCircleCheck,
+  FaRegSnowflake,
+  FaUmbrellaBeach,
+  FaXmark,
+} from "react-icons/fa6";
 import { withBasePath as assetPath } from "@/lib/basePath";
 import type { CssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
+import type { OperatorId } from "@/lib/operators";
 import { FlowDemo, type FlowDemoProps, type FlowScene } from "./FlowDemo";
-import { Cursor, type OperatorId, OperatorLogo, flowStyles as f, useListScroll } from "./kit";
+import { Cursor, OperatorLogo, flowStyles as f, useListScroll } from "./kit";
 import s from "./scenes.module.css";
 
 /**
@@ -43,10 +43,10 @@ const PHOTO_SIZES_POOL = "(max-width: 767px) 245px, 1400px";
 const HOTEL = "Hilton Cabo Verde Resort";
 
 const AMENITIES: { label: string; icon: IconType }[] = [
-  { label: "Acesso à praia", icon: LuUmbrella },
-  { label: "Ar condicionado", icon: LuSnowflake },
-  { label: "Área de diversão infantil interior", icon: LuBaby },
-  { label: "De frente para o mar", icon: LuCircleCheck },
+  { label: "Acesso à praia", icon: FaUmbrellaBeach },
+  { label: "Ar condicionado", icon: FaRegSnowflake },
+  { label: "Área de diversão infantil interior", icon: FaBaby },
+  { label: "De frente para o mar", icon: FaRegCircleCheck },
 ];
 
 type Regime = {
@@ -61,7 +61,7 @@ type Regime = {
 const REGIMES: Regime[] = [
   {
     label: "Outro",
-    icon: LuBed,
+    icon: FaBed,
     room: "Two Double Beds Guest Room",
     price: "1788€",
     op: "travelplan",
@@ -69,7 +69,7 @@ const REGIMES: Regime[] = [
   },
   {
     label: "Alojamento e pequeno-almoço",
-    icon: LuCoffee,
+    icon: FaMugHot,
     room: "Quarto, 2 camas individuais, varanda",
     price: "1900€",
     op: "soltour",
@@ -77,7 +77,7 @@ const REGIMES: Regime[] = [
   },
   {
     label: "Meia pensão",
-    icon: LuSoup,
+    icon: FaBowlFood,
     room: "King Accessible Room",
     price: "2150€",
     op: "newblue",
@@ -139,13 +139,13 @@ function HotelPage() {
             />
             <span className={s.photoNav}>
               <span className={s.photoArrow}>
-                <LuChevronLeft aria-hidden />
+                <FaChevronLeft aria-hidden />
               </span>
               <span
                 className={cx(s.photoArrow, f.pressable)}
                 style={{ "--press": `${PHOTO_CLICK}ms` } as CssVars}
               >
-                <LuChevronRight aria-hidden />
+                <FaChevronRight aria-hidden />
                 <Cursor at={PHOTO_CURSOR} from="-3.5rem, 2rem" />
               </span>
             </span>
@@ -201,7 +201,7 @@ function HotelPage() {
                     className={cx(s.regimeFoot, open && s.regimeFootPress)}
                     style={open ? ({ "--press": `${OPEN_CLICK}ms` } as CssVars) : undefined}
                   >
-                    <LuCirclePlus aria-hidden />
+                    <FaCirclePlus aria-hidden />
                     {r.rooms} quartos neste regime
                     {open ? <Cursor at={OPEN_CURSOR} from="-3rem, -3.5rem" /> : null}
                   </span>
@@ -224,7 +224,7 @@ function RoomsModal() {
         <div className={s.modalHead}>
           <b className={s.modalTitle}>{HOTEL}</b>
           <span className={s.closeBtn}>
-            <LuX aria-hidden />
+            <FaXmark aria-hidden />
           </span>
         </div>
 
@@ -278,11 +278,11 @@ function GroupedSearchScene() {
       {/* Same confirmation as the orçamento / proposta demos */}
       <div className={cx(s.done, s.doneOverModal)} style={{ "--at": `${DONE_AT}ms` } as CssVars}>
         <span className={s.doneIcon}>
-          <LuCheck aria-hidden />
+          <FaCheck aria-hidden />
         </span>
         <b>Reserva concluída</b>
         <span className={s.doneText}>
-          <LuBedDouble aria-hidden />
+          <FaBed aria-hidden />
           {ROOMS[ROOM_PICK].name} reservado com sucesso
         </span>
       </div>
@@ -291,7 +291,7 @@ function GroupedSearchScene() {
 }
 
 const SCENES: FlowScene[] = [
-  { key: "pesquisa", label: "Pesquisa", icon: LuBed, ms: DONE_AT + 2600, View: GroupedSearchScene },
+  { key: "pesquisa", label: "Pesquisa", icon: FaBed, ms: DONE_AT + 2600, View: GroupedSearchScene },
 ];
 
 export function PesquisaFlow(props: FlowDemoProps) {

@@ -2,10 +2,11 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { LuChevronDown } from "react-icons/lu";
+import { FaChevronDown } from "react-icons/fa6";
 import { withBasePath as assetPath } from "@/lib/basePath";
 import type { CssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
+import { OP_BY_ID, type OperatorId } from "@/lib/operators";
 import styles from "./FlowDemo.module.css";
 
 /**
@@ -17,29 +18,6 @@ import styles from "./FlowDemo.module.css";
 
 export { styles as flowStyles };
 
-/** Logos live in /public/operators/<id>.webp (generated from <id>.png by `npm run optimize:images`). */
-export const OPERATORS = [
-  { id: "newblue", name: "Newblue" },
-  { id: "nortravel", name: "Nortravel" },
-  { id: "solferias", name: "Solférias" },
-  { id: "soltropico", name: "Soltrópico" },
-  { id: "viajartours", name: "Viajar Tours" },
-  { id: "soltour", name: "Soltour" },
-  { id: "travelplan", name: "Travelplan" },
-  { id: "tui", name: "TUI" },
-  { id: "tour10", name: "Tour10" },
-  { id: "insurebroker", name: "In Sure Broker" },
-  { id: "world2meet", name: "World2Meet" },
-  { id: "kannak", name: "Kannak" },
-] as const;
-
-export type OperatorId = (typeof OPERATORS)[number]["id"];
-
-export const OP_BY_ID = Object.fromEntries(OPERATORS.map((op) => [op.id, op])) as Record<
-  OperatorId,
-  (typeof OPERATORS)[number]
->;
-
 /** Gap between one field finishing and the next one starting. */
 export const FIELD_GAP = 140;
 
@@ -48,7 +26,7 @@ export const FIELD_GAP = 140;
  * a varied base cadence, a short hesitation after spaces / separators.
  * Deterministic so server and client render the same markup.
  */
-export function keystrokes(text: string) {
+function keystrokes(text: string) {
   const chars = [...text];
   const delays: number[] = [];
   let t = 0;
@@ -166,7 +144,7 @@ export function Field({
       <small>{label}</small>
       <span className={styles.fieldValue}>
         {children}
-        {icon ?? <LuChevronDown aria-hidden className={styles.fieldIcon} />}
+        {icon ?? <FaChevronDown aria-hidden className={styles.fieldIcon} />}
       </span>
     </span>
   );

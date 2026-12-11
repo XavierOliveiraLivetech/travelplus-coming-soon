@@ -3,7 +3,7 @@
 import type { ComponentType, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import type { IconType } from "react-icons";
-import { LuCheck } from "react-icons/lu";
+import { FaCheck } from "react-icons/fa6";
 import { withBasePath as assetPath } from "@/lib/basePath";
 import type { CssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
@@ -14,6 +14,9 @@ import { MotionToggle } from "../MotionToggle";
 import styles from "./FlowDemo.module.css";
 
 const LOGO_SRC = assetPath("/brand/logo-mark.webp");
+
+/** Frames narrower than this (phone windows) get data-narrow: one column. */
+const NARROW_FRAME_PX = 560;
 
 export type FlowScene = {
   key: string;
@@ -44,6 +47,8 @@ export type FlowDemoProps = {
    * button). Kept at its real size however much the embedded card is scaled.
    */
   barAction?: ReactNode;
+  /** Show "Preços meramente ilustrativos" just under the card's right edge. */
+  priceNote?: boolean;
 };
 
 /**
@@ -62,6 +67,7 @@ export function FlowDemo({
   reducedScene = 0,
   pauseLabel = "a demonstração da plataforma",
   hideSteps = false,
+  priceNote = false,
   hideProgress = false,
   embedded = false,
   onCycleComplete,
@@ -80,6 +86,10 @@ export function FlowDemo({
   const rootRef = useRef<HTMLDivElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState(1);
+  // Embedded in a narrow frame (phones): scenes stack their columns. Read
+  // from the frame, not the card: the card is widened by 1/fit, so a
+  // breakpoint on its own width would flip back and forth with the fit.
+  const [narrow, setNarrow] = useState(false);
   const [scene, setScene] = useState(0);
   // Bumped on every loop; a single-scene demo remounts its scene with it so
   // its CSS animations play again from the start.
@@ -99,11 +109,25 @@ export function FlowDemo({
     const frame = visualRef.current;
     const card = rootRef.current;
     if (!embedded || !frame || !card) return;
+    // Widening the card can cross one of its layout breakpoints and make it
+    // shorter, which would raise the fit, narrow it back, and so on forever
+    // (the card shook). So while the frame keeps its size the fit only goes
+    // down; a new frame size starts the search again from 1.
+    let frameKey = "";
+    let ceiling = 1;
     const measure = () => {
+      const frameW = frame.clientWidth;
       const frameH = frame.clientHeight;
       const cardH = card.offsetHeight;
       if (frameH <= 0 || cardH <= 0) return;
-      const next = Math.min(1, frameH / cardH);
+      setNarrow(frameW < NARROW_FRAME_PX);
+      const key = `${frameW}x${frameH}`;
+      if (key !== frameKey) {
+        frameKey = key;
+        ceiling = 1;
+      }
+      const next = Math.min(ceiling, frameH / cardH);
+      ceiling = next;
       setFit((prev) => (Math.abs(prev - next) > 0.002 ? next : prev));
     };
     const ro = new ResizeObserver(measure);
@@ -153,6 +177,7 @@ export function FlowDemo({
       ref={visualRef}
       className={cx(styles.visual, embedded && styles.embedded)}
       style={embedded ? ({ "--fit": fit } as CssVars) : undefined}
+      data-narrow={(embedded && narrow) || undefined}
     >
       <div
         ref={rootRef}
@@ -181,13 +206,24 @@ export function FlowDemo({
                     i < active && styles.stepDone,
                   )}
                 >
-                  <span className={styles.stepIcon}>{i < active ? <LuCheck /> : <Icon />}</span>
+                  <span className={styles.stepIcon}>{i < active ? <FaCheck /> : <Icon />}</span>
                   <span className={styles.stepLabel}>{s.label}</span>
                 </li>
               );
             })}
           </ol>
-          {barAction ? <span className={styles.barAction}>{barAction}</span> : null}
+          {barAction ? (
+            <span className={styles.barAction}>{barAction}</span>
+          ) : !reduced && !controlled ? (
+            // The demo's own pause / play button, at the right end of the bar
+            <span className={styles.barAction}>
+              <MotionToggle
+                paused={paused}
+                onToggle={() => setOwnPaused((p) => !p)}
+                label={pauseLabel}
+              />
+            </span>
+          ) : null}
         </div>
 
         {/* One segment per step, coloured once the flow reaches it */}
@@ -223,15 +259,7 @@ export function FlowDemo({
           ))}
         </div>
       </div>
-      {!reduced && !controlled && (
-        <MotionToggle
-          className={styles.motionToggle}
-          paused={paused}
-          onToggle={() => setOwnPaused((p) => !p)}
-          label={pauseLabel}
-          tone={embedded ? "light" : "dark"}
-        />
-      )}
+      {priceNote && <p className={styles.priceNote}>Preços meramente ilustrativos</p>}
     </div>
   );
 }

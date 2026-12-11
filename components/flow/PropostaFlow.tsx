@@ -1,18 +1,18 @@
 "use client";
 
 import {
-  LuBedDouble,
-  LuCheck,
-  LuCreditCard,
-  LuDownload,
-  LuFileText,
-  LuMail,
-  LuPlane,
-  LuPlaneTakeoff,
-  LuSave,
-  LuShieldCheck,
-  LuX,
-} from "react-icons/lu";
+  FaBed,
+  FaCheck,
+  FaDownload,
+  FaPlane,
+  FaPlaneDeparture,
+  FaRegCreditCard,
+  FaRegEnvelope,
+  FaRegFilePdf,
+  FaRegFloppyDisk,
+  FaShieldHalved,
+  FaXmark,
+} from "react-icons/fa6";
 import { withBasePath as assetPath } from "@/lib/basePath";
 import type { CssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
@@ -58,19 +58,19 @@ function SaveModal() {
         <span className={s.saveHead}>
           <b className={s.saveTitle}>Guardar orçamento</b>
           <span className={s.saveClose}>
-            <LuX aria-hidden />
+            <FaXmark aria-hidden />
           </span>
         </span>
         <span className={s.saveText}>Escolha como pretende guardar ou partilhar o orçamento.</span>
         <span className={s.saveBtn}>
-          <LuDownload aria-hidden />
+          <FaDownload aria-hidden />
           Descarregar PDF
         </span>
         <span
           className={cx(s.saveBtn, f.pressable)}
           style={{ "--press": `${SEND_PRESS}ms` } as CssVars}
         >
-          <LuMail aria-hidden />
+          <FaRegEnvelope aria-hidden />
           Enviar por e-mail
           <Cursor at={SEND_CURSOR} from="-4rem, 3rem" />
         </span>
@@ -86,7 +86,7 @@ function TripScene() {
         <ol className={s.timeline}>
           <li className={cx(s.tlItem, s.rise)} style={{ "--at": "200ms" } as CssVars}>
             <span className={s.tlIcon}>
-              <LuPlaneTakeoff aria-hidden />
+              <FaPlaneDeparture aria-hidden />
             </span>
             <b className={s.tlTitle}>Voo</b>
             <span className={cx(s.tlBox, s.ticket)}>
@@ -98,7 +98,7 @@ function TripScene() {
                 <span className={s.ticketPath}>
                   <small>4h25</small>
                   <i>
-                    <LuPlane aria-hidden />
+                    <FaPlane aria-hidden />
                   </i>
                 </span>
                 <span className={cx(s.ticketEnd, s.ticketEndRight)}>
@@ -114,7 +114,7 @@ function TripScene() {
 
           <li className={cx(s.tlItem, s.rise)} style={{ "--at": "550ms" } as CssVars}>
             <span className={s.tlIcon}>
-              <LuBedDouble aria-hidden />
+              <FaBed aria-hidden />
             </span>
             <b className={s.tlTitle}>Hotel</b>
             <span className={cx(s.tlBox, s.stay)}>
@@ -137,7 +137,7 @@ function TripScene() {
 
           <li className={cx(s.tlItem, s.rise)} style={{ "--at": "900ms" } as CssVars}>
             <span className={s.tlIcon}>
-              <LuShieldCheck aria-hidden />
+              <FaShieldHalved aria-hidden />
             </span>
             <b className={s.tlTitle}>Seguro e extras</b>
             <span className={cx(s.tlBox, s.addons)}>
@@ -169,7 +169,7 @@ function TripScene() {
           <div className={cx(s.asideBox, s.pdfBox, s.rise)} style={{ "--at": "1600ms" } as CssVars}>
             <span className={s.pdfRow}>
               <span className={s.pdfIcon}>
-                <LuFileText aria-hidden />
+                <FaRegFilePdf aria-hidden />
               </span>
               <span className={s.pdfText}>
                 <b>PDF Gerado</b>
@@ -181,7 +181,7 @@ function TripScene() {
                 className={cx(s.softBtn, f.pressable)}
                 style={{ "--press": `${SAVE_PRESS}ms` } as CssVars}
               >
-                <LuSave aria-hidden />
+                <FaRegFloppyDisk aria-hidden />
                 Guardar orçamento
                 <Cursor at={SAVE_CURSOR} from="-5rem, 4.5rem" />
               </span>
@@ -189,7 +189,7 @@ function TripScene() {
           </div>
 
           <span className={cx(f.btnPrimary, s.payBtn, s.rise)} style={{ "--at": "1950ms" } as CssVars}>
-            <LuCreditCard aria-hidden />
+            <FaRegCreditCard aria-hidden />
             Efetuar pagamento
           </span>
         </div>
@@ -200,11 +200,11 @@ function TripScene() {
       {/* Same confirmation as the orçamento demo's "Reserva confirmada" */}
       <div className={cx(s.done, s.doneOverModal)} style={{ "--at": `${DONE_AT}ms` } as CssVars}>
         <span className={s.doneIcon}>
-          <LuCheck aria-hidden />
+          <FaCheck aria-hidden />
         </span>
         <b>Orçamento enviado</b>
         <span className={s.doneText}>
-          <LuFileText aria-hidden />
+          <FaRegFilePdf aria-hidden />
           PDF enviado por e-mail com sucesso
         </span>
       </div>
@@ -213,7 +213,7 @@ function TripScene() {
 }
 
 const SCENES: FlowScene[] = [
-  { key: "trip", label: "Resumo", icon: LuFileText, ms: DONE_AT + 2600, View: TripScene },
+  { key: "trip", label: "Resumo", icon: FaRegFilePdf, ms: DONE_AT + 2600, View: TripScene },
 ];
 
 export function PropostaFlow(props: FlowDemoProps) {

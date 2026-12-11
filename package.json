@@ -1,20 +1,16 @@
 {
   "name": "travelplus-coming-soon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "npx --yes serve out",
-    "lint": "eslint",
-    "record:pesquisa-hilton": "node scripts/record-pesquisa-hilton.mjs",
-    "remux:sneaks": "node scripts/remux-sneaks.mjs",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "motion": "^14.9.1",
     "next": "16.4.4",
-    "pdfjs-dist": "^6.5.438",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-icons": "^5.7.0"
@@ -25,8 +21,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.4",
-    "playwright": "^1.52.0",
-    "sharp": "^0.34.5",
     "typescript": "^5"
   }
 }

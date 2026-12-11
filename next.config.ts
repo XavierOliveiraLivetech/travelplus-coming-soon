@@ -9,8 +9,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   trailingSlash: true,
+  // Let a phone on the LAN (or Tailscale) load dev assets; without this the
+  // page arrives without JS, so animations and client components never run.
+  allowedDevOrigins: ["192.168.*.*", "100.*.*.*"],
   experimental: {
-    // Inline the page CSS in <head> instead of 2 render-blocking <link> requests.
     inlineCss: true,
   },
   ...(basePath
