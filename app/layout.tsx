@@ -7,9 +7,9 @@ import "./globals.css";
 /** Google Tag Manager container for travelplus.pt. */
 const GTM_ID = "GTM-5FVKHX86";
 
-const SITE_TITLE = "Travel Plus — Brevemente";
+const SITE_TITLE = "Travel Plus - Brevemente";
 const SITE_DESCRIPTION =
-  "A sua próxima aventura está prestes a começar. Registe o seu e-mail e acompanhe todas as novidades da Travel Plus.";
+  "A sua próxima aventura está prestes a começar. Registe o seu e-mail e acompanhe todas as novidades do Travel Plus.";
 
 export const metadata: Metadata = {
   // Social previews need absolute URLs; the share image comes from app/opengraph-image.png.

@@ -205,7 +205,7 @@ export default function Home() {
             <div className={styles.inner}>
               <div className={styles.cta} data-reveal>
                 <h2 id="fecho-title" className={styles.sectionTitle}>
-                  Estamos quase a descolar, queres fazer parte desta viagem?
+                  Estamos quase a descolar. Queres fazer parte desta viagem?
                 </h2>
                 <p className={styles.sectionLead}>
                   Reserva já o teu lugar e fica a par de todas as novidades.
