@@ -363,7 +363,9 @@
 
 .heroCopy {
   min-width: 0;
-  animation: rise 0.7s var(--ease-out) 80ms both;
+  /* Slide only, no fade: this text is the LCP element, and starting it at
+     opacity 0 pushes LCP back until the main thread is free on phones */
+  animation: riseSlide 0.7s var(--ease-out) 80ms both;
 }
 
 /* Landing .heroTitle (on a light ground, so brand blue instead of white) */
@@ -437,6 +439,12 @@
 @keyframes rise {
   from {
     opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes riseSlide {
+  from {
     transform: translateY(1rem);
   }
 }

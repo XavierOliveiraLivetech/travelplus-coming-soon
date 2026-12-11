@@ -29,7 +29,7 @@ import s from "./scenes.module.css";
 
 const HOTEL_PHOTO = assetPath("/flow/hotel-front.jpg?v=2");
 // Same mobile copy as the pesquisa demo (box <= ~245 CSS px below 768px).
-const HOTEL_PHOTO_SET = `${assetPath("/flow/hotel-front-800.webp")} 800w, ${HOTEL_PHOTO} 900w`;
+const HOTEL_PHOTO_SET = `${assetPath("/flow/hotel-front-480.webp")} 480w, ${assetPath("/flow/hotel-front-800.webp")} 800w, ${HOTEL_PHOTO} 900w`;
 
 const ADDONS = [
   { name: "Seguro intermédio", price: "+100€" },

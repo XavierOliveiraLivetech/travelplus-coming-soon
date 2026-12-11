@@ -33,10 +33,11 @@ import s from "./scenes.module.css";
 
 const PHOTO_FRONT = assetPath("/flow/hotel-front.jpg?v=2");
 const PHOTO_POOL = assetPath("/flow/hotel-pool.jpg?v=2");
-// Below 768px the photo box is at most ~245 CSS px wide: the 800w copies cover
-// that up to DPR 3, so phones skip the full-size files. Desktop is unchanged.
-const PHOTO_FRONT_SET = `${assetPath("/flow/hotel-front-800.webp")} 800w, ${PHOTO_FRONT} 900w`;
-const PHOTO_POOL_SET = `${assetPath("/flow/hotel-pool-800.webp")} 800w, ${PHOTO_POOL} 1400w`;
+// Below 768px the photo box is at most ~245 CSS px wide: the 480w copies cover
+// that up to DPR ~2, the 800w ones up to DPR 3, so phones skip the full-size
+// files. Desktop is unchanged.
+const PHOTO_FRONT_SET = `${assetPath("/flow/hotel-front-480.webp")} 480w, ${assetPath("/flow/hotel-front-800.webp")} 800w, ${PHOTO_FRONT} 900w`;
+const PHOTO_POOL_SET = `${assetPath("/flow/hotel-pool-480.webp")} 480w, ${assetPath("/flow/hotel-pool-800.webp")} 800w, ${PHOTO_POOL} 1400w`;
 const PHOTO_SIZES_FRONT = "(max-width: 767px) 245px, 900px";
 const PHOTO_SIZES_POOL = "(max-width: 767px) 245px, 1400px";
 

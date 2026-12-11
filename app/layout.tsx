@@ -62,12 +62,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <HashlessAnchors />
 
-        <Script id="gtm-init">
+        <Script id="gtm-init" strategy="lazyOnload">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`}
         </Script>
-        <Script id="gtm" src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        {/* After onload: GTM (~180 KB) no longer competes with the hero for
+            bandwidth and main thread on phones */}
+        <Script
+          id="gtm"
+          strategy="lazyOnload"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        />
       </body>
     </html>
   );
